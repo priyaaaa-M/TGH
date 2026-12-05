@@ -146,6 +146,16 @@ export function PeopleSection() {
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Blast from the past heading */}
+        <motion.h2
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="text-center font-serif font-bold text-3xl md:text-5xl text-foreground mb-12 md:mb-16"
+        >
+          Blast from the past - THE GIRLFRIEND HOUR 2022
+        </motion.h2>
+
         {/* Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
