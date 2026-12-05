@@ -19,3 +19,16 @@ export interface TestimonialRow {
   hidden: boolean
   created_at: string
 }
+
+export interface LiveGroupRow {
+  id: string
+  group_name: string
+  tagline: string
+  activity: string
+  script: string
+  hero_image: string
+  members: { name: string; role: string; photo: string }[]
+  gallery: string[]
+  hidden: boolean
+  created_at: string
+}

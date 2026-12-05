@@ -7,6 +7,7 @@ import { TestimonialsSection } from "@/components/testimonials-section"
 import { motion } from "framer-motion"
 import { Heart, Sparkles } from "lucide-react"
 import { useRegisterModal } from "@/components/register-modal-provider"
+import { LiveGroupsSection } from "@/components/live-groups-section"
 import { TestimonialSubmitModal } from "@/components/testimonial-submit-modal"
 
 export default function Live2026Page() {
@@ -100,6 +101,8 @@ export default function Live2026Page() {
           </div>
         </motion.div>
       </section>
+
+      <LiveGroupsSection />
 
       {/* Testimonials moved here from the home page */}
       <TestimonialsSection />

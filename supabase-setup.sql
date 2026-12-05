@@ -32,3 +32,34 @@ create policy "public submit testimonial"
 
 -- No anon update or delete.
 -- To remove a bad entry: Supabase Table Editor -> testimonials -> set hidden = true.
+
+-- LIVE 2026 group submissions (same fields as the group form)
+create table if not exists public.live_groups (
+  id uuid primary key default gen_random_uuid(),
+  group_name text not null,
+  tagline text not null default '',
+  activity text not null default '',
+  script text not null default '',
+  hero_image text not null default '',
+  members jsonb not null default '[]'::jsonb,
+  gallery jsonb not null default '[]'::jsonb,
+  hidden boolean not null default false,
+  created_at timestamptz not null default now()
+);
+
+alter table public.live_groups enable row level security;
+
+create policy "public read visible live groups"
+  on public.live_groups for select to anon
+  using (hidden = false);
+
+create policy "public submit live group"
+  on public.live_groups for insert to anon
+  with check (
+    char_length(group_name) between 1 and 80
+    and char_length(tagline) <= 160
+    and char_length(activity) <= 80
+    and char_length(script) <= 4000
+    and jsonb_array_length(members) <= 20
+    and jsonb_array_length(gallery) <= 6
+  );
