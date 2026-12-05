@@ -40,7 +40,13 @@ export default function Live2026Page() {
               </span>
             </h1>
             <p className="text-lg text-foreground/70 font-medium max-w-xl mx-auto pt-2">
-              The Girlfriend Hour, June 2026 — 📍 Offline · 🌱 Community-led · 🎭 Youth Expression Experience
+              The Girlfriend Hour, 6th to 20th December 2026
+              <br />
+              📍 Offline
+              <br />
+              🌱 Community-led
+              <br />
+              🎭 Youth Expression Experience
             </p>
             <p className="font-handwritten text-xl text-foreground/70 italic">
               no edits. no apologies. just you.
