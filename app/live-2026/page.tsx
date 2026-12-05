@@ -1,14 +1,17 @@
 "use client"
 
+import { useState } from "react"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { TestimonialsSection } from "@/components/testimonials-section"
 import { motion } from "framer-motion"
 import { Heart, Sparkles } from "lucide-react"
 import { useRegisterModal } from "@/components/register-modal-provider"
+import { TestimonialSubmitModal } from "@/components/testimonial-submit-modal"
 
 export default function Live2026Page() {
   const { openRegisterModal } = useRegisterModal()
+  const [isShareOpen, setIsShareOpen] = useState(false)
 
   return (
     <main className="min-h-screen bg-[#F8F4EE] selection:bg-lavender selection:text-foreground">
@@ -62,6 +65,29 @@ export default function Live2026Page() {
       {/* Testimonials moved here from the home page */}
       <TestimonialsSection />
 
+      {/* Add your own — same submission flow as groups, into the testimonials collection */}
+      <section className="px-4 sm:px-6 lg:px-8 pb-4">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="max-w-3xl mx-auto text-center bg-white/60 border-2 border-dashed border-foreground/20 rounded-3xl p-8 md:p-10"
+        >
+          <p className="font-handwritten text-2xl text-foreground/80 italic mb-2">
+            your words belong here too.
+          </p>
+          <p className="text-foreground/70 font-medium mb-6 max-w-md mx-auto">
+            Were you part of The Girlfriend Hour, June 2026? Add your own testimonial to the wall.
+          </p>
+          <button
+            onClick={() => setIsShareOpen(true)}
+            className="inline-flex items-center gap-2 bg-foreground text-primary-foreground px-8 py-4 rounded-full font-bold hover:scale-105 transition-transform shadow-soft border-2 border-foreground"
+          >
+            Add your voice ✍️
+          </button>
+        </motion.div>
+      </section>
+
       {/* Bottom CTA */}
       <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -85,6 +111,8 @@ export default function Live2026Page() {
       </section>
 
       <Footer />
+
+      <TestimonialSubmitModal isOpen={isShareOpen} onClose={() => setIsShareOpen(false)} />
     </main>
   )
 }
