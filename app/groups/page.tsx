@@ -312,7 +312,7 @@ function GroupsContent() {
                           onClick={openRegisterModal}
                           className="shrink-0 bg-white text-foreground hover:bg-white/95 px-7 py-3.5 rounded-full font-bold hover:scale-105 transition-transform flex items-center justify-center gap-2 shadow-lg"
                         >
-                          Join the Collective <ArrowRight className="w-4 h-4" />
+                          Register for TGFH Dec 2026 <ArrowRight className="w-4 h-4" />
                         </button>
                       </div>
                     </div>
@@ -351,7 +351,7 @@ function GroupsContent() {
                           onClick={openRegisterModal}
                           className="shrink-0 bg-foreground text-primary-foreground hover:bg-foreground/95 px-7 py-3.5 rounded-full font-bold hover:scale-105 transition-transform flex items-center justify-center gap-2 shadow-lg"
                         >
-                          Join the Collective <ArrowRight className="w-4 h-4" />
+                          Register for TGFH Dec 2026 <ArrowRight className="w-4 h-4" />
                         </button>
                       </div>
                     </div>
