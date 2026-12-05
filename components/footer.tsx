@@ -13,7 +13,7 @@ const navLinks = [
   { name: "Home", href: "/" },
   { name: "About", href: "/explore" },
   { name: "LIVE 2026", href: "/live-2026" },
-  { name: "Groups", href: "/groups" },
+  { name: "TGHF June 2026", href: "/groups" },
   { name: "FAQ", href: "/faq" },
 ]
 
