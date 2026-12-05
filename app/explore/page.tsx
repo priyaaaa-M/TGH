@@ -193,7 +193,8 @@ export default function ExplorePage() {
                   KSHRUJAN
                 </h3>
                 <p className="text-base md:text-lg text-foreground/80 leading-relaxed font-medium">
-                  <strong>Kshrujan</strong> is a grass-roots, youth-led initiative that organizes, fosters, and empowers new learning ecosystems. Focused on bolstering self-confidence, soft skills, creative communication, and active leadership, Kshrujan creates spaces where students and young adults don&apos;t just learn—they participate, lead, and grow collectively.
+                  <strong>Kshrujan</strong>{" "}
+                  is a grass-roots, youth-led initiative that organizes, fosters, and empowers new learning ecosystems. Focused on bolstering self-confidence, soft skills, creative communication, and active leadership, Kshrujan creates spaces where students and young adults don&apos;t just learn—they participate, lead, and grow collectively.
                 </p>
                 <p className="text-sm font-handwritten text-muted-foreground/80 italic border-l-2 border-sage/50 pl-4 py-1">
                   “Empowerment starts when we learn to speak our truths without hesitation.”
