@@ -40,8 +40,6 @@ export default function Live2026Page() {
               </span>
             </h1>
             <p className="text-lg text-foreground/70 font-medium max-w-xl mx-auto pt-2">
-              The Girlfriend Hour, 6th to 20th December 2026
-              <br />
               📍 Offline
               <br />
               🌱 Community-led
@@ -85,7 +83,9 @@ export default function Live2026Page() {
             The second TGFH with USF is here.
           </h2>
           <p className="text-foreground/70 font-medium mb-8 max-w-lg mx-auto">
-            6th – 20th December 2026. Fill the registration form and come as you are.
+            6th – 20th December 2026.
+            <br />
+            Fill the registration form and come as you are.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
             <a

@@ -12,6 +12,7 @@ const navItems = [
   { name: "About", href: "/explore" },
   { name: "LIVE 2026", href: "/live-2026" },
   { name: "TGHF June 2026", href: "/groups" },
+  { name: "Clients", href: "/clients" },
   { name: "FAQ", href: "/faq" },
 ]
 

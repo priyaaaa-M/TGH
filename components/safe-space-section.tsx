@@ -24,7 +24,7 @@ export function SafeSpaceSection() {
   const [started, setStarted] = useState(false)
 
   useEffect(() => {
-    const targetDate = new Date("2026-12-06T00:00:00+05:30")
+    const targetDate = new Date("2026-12-20T09:00:00+05:30")
 
     const calculateTimeLeft = () => {
       const now = new Date()
@@ -97,6 +97,9 @@ export function SafeSpaceSection() {
             </p>
             <p className="text-3xl md:text-4xl font-serif font-bold mb-6">
               6th - 20th December 2026
+            </p>
+            <p className="text-sm font-medium text-foreground/70 -mt-4 mb-6">
+              Event on 20th December, 9:00 AM
             </p>
 
             <div className="grid grid-cols-4 gap-2">
