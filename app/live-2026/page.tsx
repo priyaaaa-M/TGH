@@ -80,7 +80,7 @@ export default function Live2026Page() {
             Registrations Open
           </span>
           <h2 className="text-2xl md:text-4xl font-serif font-bold text-foreground mb-3">
-            The second TGFH with USF is here.
+            TGFH with USF is here.
           </h2>
           <p className="text-foreground/70 font-medium mb-8 max-w-lg mx-auto">
             6th – 20th December 2026.
