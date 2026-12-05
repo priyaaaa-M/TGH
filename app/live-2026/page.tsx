@@ -36,7 +36,7 @@ export default function Live2026Page() {
             <h1 className="text-4xl md:text-6xl font-serif font-bold text-foreground">
               LIVE 2026
               <span className="font-handwritten text-peach font-normal block mt-2 text-5xl md:text-7xl rotate-1">
-                june 2026.
+                6th to 20th December
               </span>
             </h1>
             <p className="text-lg text-foreground/70 font-medium max-w-xl mx-auto pt-2">
