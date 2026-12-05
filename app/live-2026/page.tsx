@@ -30,7 +30,7 @@ export default function Live2026Page() {
             className="space-y-4"
           >
             <span className="inline-block bg-peach/40 border border-peach/50 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-foreground/80 -rotate-1">
-              USF Collab x The Girlfriend Hour
+              USF X The Girlfriend Hour
             </span>
             <h1 className="text-4xl md:text-6xl font-serif font-bold text-foreground">
               LIVE 2026
@@ -60,6 +60,45 @@ export default function Live2026Page() {
             </button>
           </motion.div>
         </div>
+      </section>
+
+      {/* Register for the second TGFH with USF - two forms: leader + team member */}
+      <section className="px-4 sm:px-6 lg:px-8 pb-16 md:pb-20">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="max-w-3xl mx-auto text-center bg-white/70 border-2 border-foreground/10 rounded-3xl p-8 md:p-12 shadow-soft relative overflow-hidden"
+        >
+          <div className="absolute -top-3 left-1/2 -translate-x-1/2 w-28 h-7 bg-pastel-yellow/85 -rotate-2 border border-foreground/10" />
+          <span className="inline-block bg-lavender/40 border border-lavender/50 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-foreground/80 rotate-1 mb-4">
+            Registrations Open
+          </span>
+          <h2 className="text-2xl md:text-4xl font-serif font-bold text-foreground mb-3">
+            The second TGFH with USF is here.
+          </h2>
+          <p className="text-foreground/70 font-medium mb-8 max-w-lg mx-auto">
+            6th – 20th December 2026. Fill the registration form and come as you are.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
+            {/* TODO: replace placeholders once the two new form links are shared */}
+            <a
+              href="#leader-form-link-coming-soon"
+              className="inline-flex items-center justify-center gap-2 bg-foreground text-primary-foreground px-8 py-4 rounded-full font-bold hover:scale-105 transition-transform border-2 border-foreground"
+            >
+              Are you a LEADER? Click here <span className="text-lg">→</span>
+            </a>
+            <a
+              href="#member-form-link-coming-soon"
+              className="inline-flex items-center justify-center gap-2 bg-white/60 hover:bg-white text-foreground/75 hover:text-foreground font-bold px-6 py-3.5 rounded-full transition-all hover:scale-105 border border-foreground/10"
+            >
+              Are you a team member? Click here
+            </a>
+          </div>
+          <p className="text-xs text-foreground/50 font-medium italic pt-4">
+            (registration form links will be added as soon as they&apos;re shared)
+          </p>
+        </motion.div>
       </section>
 
       {/* Testimonials moved here from the home page */}

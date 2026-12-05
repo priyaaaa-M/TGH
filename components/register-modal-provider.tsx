@@ -17,8 +17,13 @@ export function RegisterModalProvider({ children }: { children: React.ReactNode 
   const openRegisterModal = () => setIsOpen(true)
   const closeRegisterModal = () => setIsOpen(false)
 
-  const handleContinue = () => {
-    window.open("https://forms.gle/VqQ3Tdji3F4nCWny5", "_blank", "noopener,noreferrer")
+  // TODO: replace placeholders once the two new form links are shared
+  const LEADER_FORM_URL = "#leader-form-link-coming-soon"
+  const MEMBER_FORM_URL = "#member-form-link-coming-soon"
+
+  const openForm = (url: string) => {
+    if (url.startsWith("#")) return
+    window.open(url, "_blank", "noopener,noreferrer")
   }
 
   return (
@@ -116,12 +121,21 @@ export function RegisterModalProvider({ children }: { children: React.ReactNode 
 
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-6 border-t border-dashed border-foreground/10">
                   <button
-                    onClick={handleContinue}
+                    onClick={() => openForm(LEADER_FORM_URL)}
                     className="w-full sm:w-auto bg-foreground text-primary-foreground hover:bg-foreground/90 font-bold px-8 py-4 rounded-full text-sm sm:text-base transition-all hover:scale-105 hover:shadow-soft-lg flex items-center justify-center gap-2 border-2 border-foreground"
                   >
-                    Continue to Registration Form <span className="text-lg">→</span>
+                    Are you a LEADER? Click here <span className="text-lg">→</span>
+                  </button>
+                  <button
+                    onClick={() => openForm(MEMBER_FORM_URL)}
+                    className="w-full sm:w-auto bg-white/60 hover:bg-white text-foreground/75 hover:text-foreground font-bold px-6 py-3.5 rounded-full text-sm sm:text-base transition-all hover:scale-105 border border-foreground/10"
+                  >
+                    Are you a team member? Click here
                   </button>
                 </div>
+                <p className="text-center text-xs text-foreground/50 font-medium italic pt-2">
+                  (registration form links will be added as soon as they&apos;re shared)
+                </p>
               </div>
             </motion.div>
           </div>
