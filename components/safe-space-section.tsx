@@ -21,14 +21,16 @@ export function SafeSpaceSection() {
     minutes: 0,
     seconds: 0,
   })
+  const [started, setStarted] = useState(false)
 
   useEffect(() => {
-    const targetDate = new Date("2026-06-28T00:00:00")
+    const targetDate = new Date("2026-12-06T00:00:00+05:30")
 
     const calculateTimeLeft = () => {
       const now = new Date()
       const difference = targetDate.getTime() - now.getTime()
 
+      setStarted(difference <= 0)
       if (difference > 0) {
         setTimeLeft({
           days: Math.floor(difference / (1000 * 60 * 60 * 24)),
@@ -91,10 +93,10 @@ export function SafeSpaceSection() {
             className="bg-lavender/30 rounded-3xl p-8 text-center"
           >
             <p className="text-sm font-medium uppercase tracking-wide text-foreground/70 mb-4">
-              Next Experience Begins
+              {started ? "Experience is on" : "Next Experience Begins"}
             </p>
             <p className="text-3xl md:text-4xl font-serif font-bold mb-6">
-              28th June 2026
+              6th - 20th December 2026
             </p>
 
             <div className="grid grid-cols-4 gap-2">
