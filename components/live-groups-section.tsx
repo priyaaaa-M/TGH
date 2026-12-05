@@ -165,27 +165,26 @@ export function LiveGroupsSection() {
   }
 
   return (
-    <section className="px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+    <section className="px-4 sm:px-6 lg:px-8 pt-4 pb-10">
       <div className="max-w-6xl mx-auto">
-        <div className="flex items-end justify-between gap-4 mb-6 md:mb-8">
+        <div className="flex items-center justify-between gap-3 mb-8">
           <div className="min-w-0">
-            <span className="inline-flex items-center gap-2 bg-peach/40 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-3">
-              <Users className="w-3.5 h-3.5" /> LIVE dashboard
-            </span>
-            <h2 className="text-3xl md:text-5xl font-serif font-bold leading-tight">Our groups, live.</h2>
-            <p className="text-muted-foreground mt-1">
-              {groups.length > 0 ? `${groups.length} group${groups.length === 1 ? "" : "s"} so far. Scroll through them.` : "Add yours and it shows up here right away."}
+            <h2 className="font-handwritten text-2xl md:text-3xl text-foreground/85 italic leading-tight">
+              our group life <span className="not-italic">🌸</span>
+            </h2>
+            <p className="text-xs md:text-sm text-muted-foreground mt-0.5">
+              {groups.length > 0 ? `${groups.length} group${groups.length === 1 ? "" : "s"} so far, scroll down` : "add yours, it shows up here right away"}
             </p>
           </div>
           <motion.button
             onClick={() => setIsOpen(true)}
             whileHover={{ scale: 1.08, rotate: -3 }}
             whileTap={{ scale: 0.94 }}
-            animate={{ y: [0, -4, 0] }}
+            animate={{ y: [0, -3, 0] }}
             transition={{ y: { duration: 2.4, repeat: Infinity, ease: "easeInOut" } }}
-            className="shrink-0 inline-flex items-center gap-1.5 bg-pastel-yellow text-foreground border-2 border-foreground rounded-full px-4 py-2 text-sm font-bold shadow-[3px_3px_0_0_rgba(17,17,17,0.9)]"
+            className="shrink-0 inline-flex items-center gap-1 bg-pastel-yellow text-foreground border-2 border-foreground rounded-full px-3 py-1.5 text-xs font-bold shadow-[2px_2px_0_0_rgba(17,17,17,0.9)]"
           >
-            <span className="text-base">✨</span> Add yours <span className="text-base">📸</span>
+            <span>✨</span> Add yours <span>📸</span>
           </motion.button>
         </div>
 
@@ -196,8 +195,8 @@ export function LiveGroupsSection() {
             No groups here yet. Yours can be the first.
           </p>
         ) : (
-          <div className="max-h-[80vh] overflow-y-auto overscroll-contain rounded-3xl border border-foreground/10 bg-white/40 p-4 sm:p-6 scroll-smooth">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-start">
+          <div className="max-h-[85vh] overflow-y-auto overscroll-contain scroll-smooth px-1 py-3 -mx-1 [scrollbar-width:thin] [mask-image:linear-gradient(to_bottom,transparent,black_16px,black_calc(100%-24px),transparent)]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
               <AnimatePresence initial={false}>
                 {groups.map((g) => <GroupCard key={g.id} g={g} />)}
               </AnimatePresence>
