@@ -81,23 +81,23 @@ export default function Live2026Page() {
             6th – 20th December 2026. Fill the registration form and come as you are.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-            {/* TODO: replace placeholders once the two new form links are shared */}
             <a
-              href="#leader-form-link-coming-soon"
+              href="https://forms.gle/ZYZ6mQT25sbnRHg79"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 bg-foreground text-primary-foreground px-8 py-4 rounded-full font-bold hover:scale-105 transition-transform border-2 border-foreground"
             >
               Are you a LEADER? Click here <span className="text-lg">→</span>
             </a>
             <a
-              href="#member-form-link-coming-soon"
+              href="https://forms.gle/HpnF2KCr4mdpSc5e8"
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center justify-center gap-2 bg-white/60 hover:bg-white text-foreground/75 hover:text-foreground font-bold px-6 py-3.5 rounded-full transition-all hover:scale-105 border border-foreground/10"
             >
               Are you a team member? Click here
             </a>
           </div>
-          <p className="text-xs text-foreground/50 font-medium italic pt-4">
-            (registration form links will be added as soon as they&apos;re shared)
-          </p>
         </motion.div>
       </section>
 

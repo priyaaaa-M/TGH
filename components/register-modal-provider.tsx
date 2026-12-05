@@ -17,12 +17,10 @@ export function RegisterModalProvider({ children }: { children: React.ReactNode 
   const openRegisterModal = () => setIsOpen(true)
   const closeRegisterModal = () => setIsOpen(false)
 
-  // TODO: replace placeholders once the two new form links are shared
-  const LEADER_FORM_URL = "#leader-form-link-coming-soon"
-  const MEMBER_FORM_URL = "#member-form-link-coming-soon"
+  const LEADER_FORM_URL = "https://forms.gle/ZYZ6mQT25sbnRHg79"
+  const MEMBER_FORM_URL = "https://forms.gle/HpnF2KCr4mdpSc5e8"
 
   const openForm = (url: string) => {
-    if (url.startsWith("#")) return
     window.open(url, "_blank", "noopener,noreferrer")
   }
 
@@ -133,9 +131,6 @@ export function RegisterModalProvider({ children }: { children: React.ReactNode 
                     Are you a team member? Click here
                   </button>
                 </div>
-                <p className="text-center text-xs text-foreground/50 font-medium italic pt-2">
-                  (registration form links will be added as soon as they&apos;re shared)
-                </p>
               </div>
             </motion.div>
           </div>

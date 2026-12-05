@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion"
 import Link from "next/link"
 import { Heart, ArrowRight, Instagram, Youtube, Sparkles, Loader2, CheckCircle2, Mail } from "lucide-react"
 import { useState } from "react"
+import { useRegisterModal } from "@/components/register-modal-provider"
 import { db } from "@/lib/firebase"
 import { collection, addDoc, serverTimestamp, query, where, getDocs } from "firebase/firestore"
 
@@ -30,6 +31,7 @@ const socialLinks = [
 ]
 
 export function Footer() {
+  const { openRegisterModal } = useRegisterModal()
   const [email, setEmail] = useState("")
   const [status, setStatus] = useState<
     "idle" | "loading" | "success" | "already" | "invalid" | "error"
@@ -155,7 +157,7 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href="https://forms.gle/VqQ3Tdji3F4nCWny5" target="_blank" rel="noopener noreferrer" className="text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1.5"><Sparkles className="w-3.5 h-3.5" /> Register Now</a>
+                <button onClick={openRegisterModal} className="text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1.5"><Sparkles className="w-3.5 h-3.5" /> Register Now</button>
               </li>
             </ul>
           </motion.div>
