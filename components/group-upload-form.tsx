@@ -30,6 +30,7 @@ interface GroupUploadFormProps {
   successMessage?: string
   error?: string | null
   success?: boolean
+  maxGallery?: number
 }
 
 // ─── Cloudinary upload helper ─────────────────────────────────────────────────
@@ -70,6 +71,7 @@ export function GroupUploadForm({
   successMessage = "Your group has been updated successfully 💫",
   error,
   success,
+  maxGallery = 6,
 }: GroupUploadFormProps) {
   const [form, setForm] = useState<GroupFormData>({ ...EMPTY_FORM, ...initialData })
   const [uploadingHero, setUploadingHero] = useState(false)
@@ -111,13 +113,13 @@ export function GroupUploadForm({
 
   // ─── Gallery upload (multi-file) ─────────────────────────────────────────
   const handleGalleryFiles = async (files: FileList) => {
-    const remaining = 6 - form.gallery.length
+    const remaining = maxGallery - form.gallery.length
     if (remaining <= 0) return
     const toUpload = Array.from(files).slice(0, remaining)
     setUploadingGallery(true)
     try {
       const urls = await Promise.all(toUpload.map(uploadToCloudinary))
-      setForm(f => ({ ...f, gallery: [...f.gallery, ...urls].slice(0, 6) }))
+      setForm(f => ({ ...f, gallery: [...f.gallery, ...urls].slice(0, maxGallery) }))
     } catch (e: any) {
       setFormError(`Gallery upload failed: ${e.message}`)
     } finally {
@@ -383,11 +385,11 @@ export function GroupUploadForm({
             <Images className="w-4 h-4 text-foreground/50" />
             <span className="text-xs font-bold uppercase tracking-widest text-foreground/60">Gallery Photos</span>
           </div>
-          <span className="text-xs text-foreground/40 font-medium">{form.gallery.length}/6</span>
+          <span className="text-xs text-foreground/40 font-medium">{form.gallery.length}/{maxGallery}</span>
         </div>
         <div className="p-4 space-y-3">
           {/* Multi-upload drop zone */}
-          {form.gallery.length < 6 && (
+          {form.gallery.length < maxGallery && (
             <div
               onClick={() => galleryInputRef.current?.click()}
               onDragOver={e => { e.preventDefault(); setIsDraggingGallery(true) }}
@@ -406,7 +408,7 @@ export function GroupUploadForm({
                 <>
                   <Upload className="w-7 h-7" />
                   <span className="text-sm font-bold">Select multiple photos at once</span>
-                  <span className="text-xs opacity-70">Tap to pick · or drag & drop · up to {6 - form.gallery.length} more</span>
+                  <span className="text-xs opacity-70">Tap to pick · or drag & drop · up to {maxGallery - form.gallery.length} more</span>
                 </>
               )}
             </div>
@@ -427,7 +429,7 @@ export function GroupUploadForm({
                 </div>
               ))}
               {/* Add more tile */}
-              {form.gallery.length < 6 && !uploadingGallery && (
+              {form.gallery.length < maxGallery && !uploadingGallery && (
                 <button
                   onClick={() => galleryInputRef.current?.click()}
                   className="aspect-square rounded-xl border-2 border-dashed border-foreground/10 hover:border-foreground/30 flex flex-col items-center justify-center gap-1 text-foreground/30 hover:text-foreground/50 transition-colors"

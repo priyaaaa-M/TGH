@@ -61,5 +61,5 @@ create policy "public submit live group"
     and char_length(activity) <= 80
     and char_length(script) <= 4000
     and jsonb_array_length(members) <= 20
-    and jsonb_array_length(gallery) <= 6
+    and jsonb_array_length(gallery) <= 20
   );

@@ -18,7 +18,7 @@ function rowFromForm(d: GroupFormData): Omit<LiveGroupRow, "id" | "hidden" | "cr
     script: (d.script || d.description || "").trim().slice(0, 4000),
     hero_image: d.heroImage,
     members: d.members.filter((m) => m.name.trim()).slice(0, 20),
-    gallery: d.gallery.slice(0, 6),
+    gallery: d.gallery.slice(0, 20),
   }
 }
 
@@ -75,10 +75,10 @@ function GroupCard({ g }: { g: LiveGroupRow }) {
           </div>
         )}
         {g.gallery.length > 0 && (
-          <div className="grid grid-cols-3 gap-1.5">
-            {g.gallery.slice(0, 3).map((src, i) => (
-              <div key={i} className="relative aspect-square rounded-lg overflow-hidden bg-lavender/20">
-                <Image src={src} alt="" fill sizes="120px" className="object-cover" />
+          <div className="flex gap-2 overflow-x-auto pb-1 snap-x -mx-1 px-1">
+            {g.gallery.map((src, i) => (
+              <div key={i} className="relative w-20 h-20 shrink-0 snap-start rounded-lg overflow-hidden bg-lavender/20">
+                <Image src={src} alt="" fill sizes="80px" className="object-cover" />
               </div>
             ))}
           </div>
@@ -167,20 +167,26 @@ export function LiveGroupsSection() {
   return (
     <section className="px-4 sm:px-6 lg:px-8 py-12 md:py-16">
       <div className="max-w-6xl mx-auto">
-        <div className="text-center mb-8 md:mb-12">
-          <span className="inline-flex items-center gap-2 bg-peach/40 px-4 py-1.5 rounded-full text-sm font-medium uppercase tracking-wide mb-4">
-            <Users className="w-4 h-4" /> LIVE dashboard
-          </span>
-          <h2 className="text-3xl md:text-5xl font-serif font-bold leading-tight mb-3">Our groups, live.</h2>
-          <p className="text-muted-foreground max-w-lg mx-auto text-lg mb-6">
-            Add your group and it shows up here right away.
-          </p>
-          <button
+        <div className="flex items-end justify-between gap-4 mb-6 md:mb-8">
+          <div className="min-w-0">
+            <span className="inline-flex items-center gap-2 bg-peach/40 px-3 py-1 rounded-full text-xs font-medium uppercase tracking-wide mb-3">
+              <Users className="w-3.5 h-3.5" /> LIVE dashboard
+            </span>
+            <h2 className="text-3xl md:text-5xl font-serif font-bold leading-tight">Our groups, live.</h2>
+            <p className="text-muted-foreground mt-1">
+              {groups.length > 0 ? `${groups.length} group${groups.length === 1 ? "" : "s"} so far. Scroll through them.` : "Add yours and it shows up here right away."}
+            </p>
+          </div>
+          <motion.button
             onClick={() => setIsOpen(true)}
-            className="inline-flex items-center gap-2 bg-foreground text-primary-foreground px-8 py-4 rounded-full font-bold hover:scale-105 transition-transform shadow-soft border-2 border-foreground"
+            whileHover={{ scale: 1.08, rotate: -3 }}
+            whileTap={{ scale: 0.94 }}
+            animate={{ y: [0, -4, 0] }}
+            transition={{ y: { duration: 2.4, repeat: Infinity, ease: "easeInOut" } }}
+            className="shrink-0 inline-flex items-center gap-1.5 bg-pastel-yellow text-foreground border-2 border-foreground rounded-full px-4 py-2 text-sm font-bold shadow-[3px_3px_0_0_rgba(17,17,17,0.9)]"
           >
-            <Plus className="w-5 h-5" /> Add your group
-          </button>
+            <span className="text-base">✨</span> Add yours <span className="text-base">📸</span>
+          </motion.button>
         </div>
 
         {loading ? (
@@ -190,8 +196,12 @@ export function LiveGroupsSection() {
             No groups here yet. Yours can be the first.
           </p>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 items-start">
-            {groups.map((g) => <GroupCard key={g.id} g={g} />)}
+          <div className="max-h-[80vh] overflow-y-auto overscroll-contain rounded-3xl border border-foreground/10 bg-white/40 p-4 sm:p-6 scroll-smooth">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 items-start">
+              <AnimatePresence initial={false}>
+                {groups.map((g) => <GroupCard key={g.id} g={g} />)}
+              </AnimatePresence>
+            </div>
           </div>
         )}
       </div>
@@ -229,6 +239,7 @@ export function LiveGroupsSection() {
                 </div>
               ) : (
                 <GroupUploadForm
+                  maxGallery={20}
                   onSave={handleSave}
                   isSaving={saving}
                   saveLabel="SHARE ON LIVE 2026"
