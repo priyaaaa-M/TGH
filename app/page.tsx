@@ -8,8 +8,6 @@ import { SafeSpaceSection } from "@/components/safe-space-section"
 import { HowItWorksSection } from "@/components/how-it-works-section"
 import { HowItFeelsSection } from "@/components/how-it-feels-section"
 import { TrustSafetySection } from "@/components/trust-safety-section"
-import { UnfilteredWallSection } from "@/components/unfiltered-wall-section"
-import { ReflectionsCtaSection } from "@/components/reflections-cta-section"
 import { PeopleSection } from "@/components/people-section"
 import { BehindTheScenesSection } from "@/components/behind-the-scenes-section"
 import { FAQHomeSection } from "@/components/faq-home-section"
@@ -35,8 +33,6 @@ export default function Home() {
       {/* 3. Experience & Social Proof */}
       <HowItFeelsSection />
       <TrustSafetySection />
-      <UnfilteredWallSection />
-      <ReflectionsCtaSection />
       
       {/* 4. Behind the Scenes & Community */}
       <PeopleSection />
