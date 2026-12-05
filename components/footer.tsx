@@ -10,8 +10,8 @@ import { collection, addDoc, serverTimestamp, query, where, getDocs } from "fire
 
 const navLinks = [
   { name: "Home", href: "/" },
-  { name: "Explore", href: "/explore" },
-  { name: "Voices", href: "/voices" },
+  { name: "About", href: "/explore" },
+  { name: "LIVE 2026", href: "/live-2026" },
   { name: "Groups", href: "/groups" },
   { name: "FAQ", href: "/faq" },
 ]
@@ -148,7 +148,7 @@ export function Footer() {
               </li>
               <li>
                 <a
-                  href="mailto:hello@thegirlfriendhourn.com"
+                  href="mailto:hello@thegirlfriendhour.com"
                   className="text-sm text-muted-foreground hover:text-foreground transition-colors flex items-center gap-1.5"
                 >
                   <Mail className="w-3.5 h-3.5" /> Email Us

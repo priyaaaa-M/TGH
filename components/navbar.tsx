@@ -9,8 +9,8 @@ import { useRegisterModal } from "@/components/register-modal-provider"
 
 const navItems = [
   { name: "Home", href: "/" },
-  { name: "Explore", href: "/explore" },
-  { name: "Voices", href: "/voices" },
+  { name: "About", href: "/explore" },
+  { name: "LIVE 2026", href: "/live-2026" },
   { name: "Groups", href: "/groups" },
   { name: "FAQ", href: "/faq" },
 ]

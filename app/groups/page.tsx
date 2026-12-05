@@ -160,10 +160,10 @@ function GroupsContent() {
           className="text-center space-y-4 mb-16"
         >
           <span className="inline-block bg-lavender/40 border border-lavender/50 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-foreground/80 -rotate-1">
-            Creative Collectives
+            The Girlfriend Hour, June 2026
           </span>
           <h1 className="text-4xl md:text-6xl font-serif font-bold text-foreground">
-            Explore our
+            About our
             <span className="font-handwritten text-peach font-normal block mt-2 text-5xl md:text-7xl rotate-1">
               groups.
             </span>
@@ -471,21 +471,6 @@ function GroupsContent() {
                       )}
                     </div>
                   )}
-
-                  {/* 6. BOTTOM CTA */}
-                  <div className="bg-peach/20 border border-peach/30 rounded-[2rem] p-10 md:p-16 text-center shadow-soft relative overflow-hidden max-w-4xl mx-auto w-full">
-                    <div className="absolute top-0 right-0 w-48 h-48 bg-peach/40 rounded-bl-[8rem] -z-10" />
-                    <h3 className="font-serif font-bold text-2xl md:text-3xl mb-3">Want to join them?</h3>
-                    <p className="text-foreground/70 font-medium mb-8 max-w-lg mx-auto text-base sm:text-lg">
-                      Be part of the community, witness their live performance, or join their creative journey.
-                    </p>
-                    <button 
-                      onClick={openRegisterModal}
-                      className="inline-flex items-center justify-center bg-foreground text-primary-foreground px-8 py-4 rounded-full font-bold hover:scale-105 transition-transform gap-2 shadow-lg border-2 border-foreground"
-                    >
-                      Join the Experience <ArrowRight className="w-4 h-4" />
-                    </button>
-                  </div>
 
                   {/* 9. Read Full Script Modal */}
                   <AnimatePresence>

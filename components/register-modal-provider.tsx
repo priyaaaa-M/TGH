@@ -121,12 +121,6 @@ export function RegisterModalProvider({ children }: { children: React.ReactNode 
                   >
                     Continue to Registration Form <span className="text-lg">→</span>
                   </button>
-                  <button
-                    onClick={closeRegisterModal}
-                    className="w-full sm:w-auto bg-white/60 hover:bg-white text-foreground/75 hover:text-foreground font-bold px-6 py-3.5 rounded-full text-sm sm:text-base transition-all hover:scale-105 border border-foreground/10"
-                  >
-                    Maybe Later
-                  </button>
                 </div>
               </div>
             </motion.div>

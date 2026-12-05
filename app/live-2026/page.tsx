@@ -1,0 +1,90 @@
+"use client"
+
+import { Navbar } from "@/components/navbar"
+import { Footer } from "@/components/footer"
+import { TestimonialsSection } from "@/components/testimonials-section"
+import { motion } from "framer-motion"
+import { Heart, Sparkles } from "lucide-react"
+import { useRegisterModal } from "@/components/register-modal-provider"
+
+export default function Live2026Page() {
+  const { openRegisterModal } = useRegisterModal()
+
+  return (
+    <main className="min-h-screen bg-[#F8F4EE] selection:bg-lavender selection:text-foreground">
+      <Navbar />
+
+      {/* Header */}
+      <section className="pt-32 pb-12 md:pt-40 md:pb-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div className="absolute top-20 right-10 w-64 h-64 bg-pastel-yellow/30 rounded-full blur-3xl -z-10" />
+        <div className="absolute bottom-10 left-10 w-80 h-80 bg-lavender/30 rounded-full blur-3xl -z-10" />
+
+        <div className="max-w-4xl mx-auto text-center space-y-4">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="space-y-4"
+          >
+            <span className="inline-block bg-peach/40 border border-peach/50 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-foreground/80 -rotate-1">
+              USF Collab x The Girlfriend Hour
+            </span>
+            <h1 className="text-4xl md:text-6xl font-serif font-bold text-foreground">
+              LIVE 2026
+              <span className="font-handwritten text-peach font-normal block mt-2 text-5xl md:text-7xl rotate-1">
+                june 2026.
+              </span>
+            </h1>
+            <p className="text-lg text-foreground/70 font-medium max-w-xl mx-auto pt-2">
+              The Girlfriend Hour, June 2026 — 📍 Offline · 🌱 Community-led · 🎭 Youth Expression Experience
+            </p>
+            <p className="font-handwritten text-xl text-foreground/70 italic">
+              no edits. no apologies. just you.
+            </p>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
+            className="pt-6"
+          >
+            <button
+              onClick={openRegisterModal}
+              className="inline-flex items-center gap-2 bg-foreground text-primary-foreground px-8 py-4 rounded-full font-bold hover:scale-105 transition-transform shadow-soft border-2 border-foreground"
+            >
+              Join the Experience <Sparkles className="w-4 h-4 text-pastel-yellow" />
+            </button>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Testimonials moved here from the home page */}
+      <TestimonialsSection />
+
+      {/* Bottom CTA */}
+      <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          className="max-w-3xl mx-auto text-center bg-lavender/20 border border-lavender/30 rounded-3xl p-8 md:p-12 relative overflow-hidden"
+        >
+          <Heart className="absolute bottom-6 right-6 w-5 h-5 text-soft-pink opacity-60 fill-soft-pink" />
+          <h3 className="font-serif text-2xl md:text-3xl font-bold mb-3">Want to be part of LIVE 2026?</h3>
+          <p className="text-foreground/70 font-medium mb-8 max-w-lg mx-auto">
+            Come as you are. You&apos;ll be exactly where you need to be.
+          </p>
+          <button
+            onClick={openRegisterModal}
+            className="inline-flex items-center justify-center bg-foreground text-primary-foreground px-8 py-4 rounded-full font-bold hover:scale-105 transition-transform gap-2 shadow-lg border-2 border-foreground"
+          >
+            Join the Experience
+          </button>
+        </motion.div>
+      </section>
+
+      <Footer />
+    </main>
+  )
+}

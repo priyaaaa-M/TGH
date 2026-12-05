@@ -47,7 +47,7 @@ export function HeroSection() {
           >
             <Sparkles className="w-3.5 h-3.5 text-foreground/60" />
             <span className="text-xs font-semibold uppercase tracking-wider text-foreground/80">
-              15-Day Expression Lab · Open Now
+              USF Collab x The Girlfriend Hour · 6th – 20th December 2026
             </span>
           </motion.div>
 
@@ -145,10 +145,10 @@ export function HeroSection() {
               <ArrowUpRight className="w-4 h-4" />
             </button>
             <Link
-              href="/voices"
+              href="/explore"
               className="w-full sm:w-auto inline-flex justify-center items-center gap-2 bg-white/50 backdrop-blur-sm border border-foreground/20 text-foreground px-6 py-3 lg:px-7 lg:py-3.5 rounded-[1.25rem] text-sm lg:text-base font-medium hover:bg-foreground/5 transition-all hover:scale-105 shadow-sm"
             >
-              Explore Voices
+              About
               <ArrowUpRight className="w-4 h-4" />
             </Link>
           </motion.div>
