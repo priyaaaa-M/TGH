@@ -1,10 +1,11 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Heart, Quote } from "lucide-react"
+import { supabase, isSupabaseConfigured, type TestimonialRow } from "@/lib/supabase"
 
-const testimonials = [
+const seedTestimonials = [
   {
     quote: "I felt heard here for the first time.",
     name: "Anonymous",
@@ -67,7 +68,71 @@ const testimonials = [
   },
 ]
 
+interface CardStyle {
+  color: string
+  tapeColor: string
+  tapeAngle: number
+  rotation: number
+}
+
+interface WallCard extends CardStyle {
+  quote: string
+  name: string
+  role: string
+  emoji: string
+}
+
+// Reuse the seed cards' scrapbook styling for community submissions, cycling
+const CARD_STYLES: CardStyle[] = seedTestimonials.map(({ color, tapeColor, tapeAngle, rotation }) => ({
+  color,
+  tapeColor,
+  tapeAngle,
+  rotation,
+}))
+
+function rowToCard(row: TestimonialRow, index: number): WallCard {
+  return {
+    quote: row.quote,
+    name: row.name || "Anonymous",
+    role: row.role || "Participant",
+    emoji: row.emoji || "\ud83d\udc9c",
+    ...CARD_STYLES[index % CARD_STYLES.length],
+  }
+}
+
 export function TestimonialsSection() {
+  const [communityCards, setCommunityCards] = useState<WallCard[]>([])
+
+  useEffect(() => {
+    if (!isSupabaseConfigured || !supabase) return
+
+    let cancelled = false
+    const load = async () => {
+      const { data, error } = await supabase
+        .from("testimonials")
+        .select("*")
+        .eq("hidden", false)
+        .order("created_at", { ascending: false })
+      if (!cancelled && !error && data) {
+        setCommunityCards((data as TestimonialRow[]).map(rowToCard))
+      }
+    }
+    load()
+
+    const onAdded = (e: Event) => {
+      const row = (e as CustomEvent<TestimonialRow>).detail
+      if (!row) return
+      setCommunityCards((prev) => [rowToCard(row, prev.length), ...prev])
+    }
+    window.addEventListener("tgh:testimonial-added", onAdded)
+    return () => {
+      cancelled = true
+      window.removeEventListener("tgh:testimonial-added", onAdded)
+    }
+  }, [])
+
+  const cards = [...communityCards, ...seedTestimonials]
+
   return (
     <section className="relative py-12 md:py-20 px-4 sm:px-6 lg:px-8 bg-white/30 overflow-hidden">
       {/* Decorative doodles */}
@@ -110,7 +175,7 @@ export function TestimonialsSection() {
 
         {/* Testimonial cards — scrapbook grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
-          {testimonials.map((t, index) => (
+          {cards.map((t, index) => (
             <motion.div
               key={index}
               initial={{ opacity: 0, y: 40 }}

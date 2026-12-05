@@ -148,7 +148,7 @@ export default function ExplorePage() {
                   THE GIRLFRIEND HOUR (TGH)
                 </h3>
                 <p className="text-base md:text-lg text-foreground/80 leading-relaxed font-medium">
-                  At its core, **The Girlfriend Hour** is a creative incubator and micro-culture. We exist to build a vibrant, safe community where young women discover the absolute power of their voice. Through storytelling, collaborative arts, theatre, and deep, unedited expression, we craft experiences that are deeply personal yet universally understood.
+                  At its core, <strong>The Girlfriend Hour</strong> is a creative incubator and micro-culture. We exist to build a vibrant, safe community where young women discover the absolute power of their voice. Through storytelling, collaborative arts, theatre, and deep, unedited expression, we craft experiences that are deeply personal yet universally understood.
                 </p>
                 <p className="text-sm font-handwritten text-muted-foreground/80 italic border-l-2 border-peach/50 pl-4 py-1">
                   “We don&apos;t fit into molds here. We break them, color them, and share them with the world.”
@@ -193,7 +193,7 @@ export default function ExplorePage() {
                   KSHRUJAN
                 </h3>
                 <p className="text-base md:text-lg text-foreground/80 leading-relaxed font-medium">
-                  **Kshrujan** is a grass-roots, youth-led initiative that organizes, fosters, and empowers new learning ecosystems. Focused on bolstering self-confidence, soft skills, creative communication, and active leadership, Kshrujan creates spaces where students and young adults don&apos;t just learn—they participate, lead, and grow collectively.
+                  <strong>Kshrujan</strong> is a grass-roots, youth-led initiative that organizes, fosters, and empowers new learning ecosystems. Focused on bolstering self-confidence, soft skills, creative communication, and active leadership, Kshrujan creates spaces where students and young adults don&apos;t just learn—they participate, lead, and grow collectively.
                 </p>
                 <p className="text-sm font-handwritten text-muted-foreground/80 italic border-l-2 border-sage/50 pl-4 py-1">
                   “Empowerment starts when we learn to speak our truths without hesitation.”
@@ -238,7 +238,7 @@ export default function ExplorePage() {
                   UDAYAN CARE FELLOWSHIP (USF)
                 </h3>
                 <p className="text-base md:text-lg text-foreground/80 leading-relaxed font-medium">
-                  The **Udayan Shalini Fellowship (USF)** program is a cornerstone of systemic support and social impact. Dedicated to fostering high-quality educational exposure and strong emotional support systems, USF walks alongside young women from disadvantaged backgrounds, building them into self-reliant, socially aware leaders of tomorrow.
+                  The <strong>Udayan Shalini Fellowship (USF)</strong> program is a cornerstone of systemic support and social impact. Dedicated to fostering high-quality educational exposure and strong emotional support systems, USF walks alongside young women from disadvantaged backgrounds, building them into self-reliant, socially aware leaders of tomorrow.
                 </p>
                 <p className="text-sm font-handwritten text-muted-foreground/80 italic border-l-2 border-lavender/50 pl-4 py-1">
                   “Education shapes minds, but fellowship shapes lives.”

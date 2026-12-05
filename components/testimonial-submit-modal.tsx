@@ -5,8 +5,12 @@ import { AnimatePresence, motion } from "framer-motion"
 import { X, Heart, Loader2, PenLine } from "lucide-react"
 import { db } from "@/lib/firebase"
 import { collection, addDoc, serverTimestamp } from "firebase/firestore"
+import { supabase, isSupabaseConfigured, type TestimonialRow } from "@/lib/supabase"
 
 const EMOJI_CHOICES = ["💜", "🌸", "✨", "🌼", "🌿", "💙"]
+
+const BLOCKED_WORDS = ["fuck", "shit", "bitch", "cunt", "dick", "porn", "onlyfans", "nude"]
+const URL_PATTERN = /(https?:\/\/|www\.)/i
 
 interface TestimonialSubmitModalProps {
   isOpen: boolean
@@ -17,27 +21,64 @@ export function TestimonialSubmitModal({ isOpen, onClose }: TestimonialSubmitMod
   const [name, setName] = useState("")
   const [quote, setQuote] = useState("")
   const [emoji, setEmoji] = useState(EMOJI_CHOICES[0])
+  const [website, setWebsite] = useState("") // honeypot, bots only
   const [isSaving, setIsSaving] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [success, setSuccess] = useState(false)
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
-    if (!quote.trim()) {
+    const cleanQuote = quote.trim()
+    const cleanName = name.trim()
+    if (!cleanQuote) {
       setError("Write a little something first 🌸")
+      return
+    }
+    if (website) {
+      // honeypot filled: likely a bot, pretend it worked and store nothing
+      setSuccess(true)
+      return
+    }
+    if (URL_PATTERN.test(cleanQuote) || URL_PATTERN.test(cleanName)) {
+      setError("Links aren't needed here - just your words 🌸")
+      return
+    }
+    const lower = cleanQuote.toLowerCase()
+    if (BLOCKED_WORDS.some((w) => lower.includes(w))) {
+      setError("Let's keep the wall kind - rephrase that bit? 🌸")
       return
     }
     setIsSaving(true)
     setError(null)
     try {
-      await addDoc(collection(db, "testimonials"), {
-        name: name.trim() || "Anonymous",
-        role: "Participant",
-        quote: quote.trim(),
-        emoji,
-        event: "LIVE 2026",
-        createdAt: serverTimestamp(),
-      })
+      if (isSupabaseConfigured && supabase) {
+        const { data, error: insertError } = await supabase
+          .from("testimonials")
+          .insert({
+            name: cleanName || "Anonymous",
+            role: "Participant",
+            quote: cleanQuote,
+            emoji,
+            event: "LIVE 2026",
+          })
+          .select()
+          .single()
+        if (insertError) throw insertError
+        if (data) {
+          window.dispatchEvent(
+            new CustomEvent<TestimonialRow>("tgh:testimonial-added", { detail: data as TestimonialRow })
+          )
+        }
+      } else {
+        await addDoc(collection(db, "testimonials"), {
+          name: cleanName || "Anonymous",
+          role: "Participant",
+          quote: cleanQuote,
+          emoji,
+          event: "LIVE 2026",
+          createdAt: serverTimestamp(),
+        })
+      }
       setSuccess(true)
     } catch (err) {
       console.error("Error submitting testimonial:", err)
@@ -98,7 +139,9 @@ export function TestimonialSubmitModal({ isOpen, onClose }: TestimonialSubmitMod
                 <div className="text-5xl">🌸</div>
                 <h3 className="font-serif text-2xl font-bold text-foreground">Thank you for sharing.</h3>
                 <p className="text-foreground/70 font-medium max-w-sm mx-auto">
-                  Your words are with us. They&apos;ll appear on this page once the team adds them to the wall.
+                  {isSupabaseConfigured
+                    ? "It's live on the wall below - scroll down and see your words. 🌸"
+                    : "Your words are with us. They'll appear on this page once the team adds them to the wall."}
                 </p>
                 <button
                   onClick={handleClose}
@@ -165,6 +208,16 @@ export function TestimonialSubmitModal({ isOpen, onClose }: TestimonialSubmitMod
                     ))}
                   </div>
                 </div>
+
+                <input
+                  type="text"
+                  value={website}
+                  onChange={(e) => setWebsite(e.target.value)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="absolute opacity-0 pointer-events-none h-0 w-0"
+                />
 
                 {error && (
                   <p className="text-sm font-semibold text-red-500 text-center">{error}</p>
