@@ -13,6 +13,7 @@ const navItems = [
   { name: "LIVE 2026", href: "/live-2026" },
   { name: "TGHF June 2026", href: "/groups" },
   { name: "Clients", href: "/clients" },
+  { name: "BTS - peeps", href: "/bts-peeps" },
   { name: "FAQ", href: "/faq" },
 ]
 

@@ -4,6 +4,7 @@ import { useState, useEffect, useCallback, useRef } from "react"
 import { motion, AnimatePresence, PanInfo } from "framer-motion"
 import { Play, Heart, Star, Sparkles } from "lucide-react"
 import Image from "next/image"
+import Link from "next/link"
 import { useIsMobile } from "@/hooks/use-mobile"
 import { RegistrationButton } from "@/components/registration-button"
 import { useRegisterModal } from "@/components/register-modal-provider"
@@ -235,8 +236,6 @@ export function BehindTheScenesSection() {
 
             {/* Subtext */}
             <p className="text-muted-foreground text-base leading-relaxed">
-              Little moments. Big memories.{" "}
-              <br />
               Real people. Real energy.{" "}
               <span className="text-[#E8612A] font-medium">Real us.</span>
             </p>
@@ -245,7 +244,7 @@ export function BehindTheScenesSection() {
             <div className="relative inline-block">
               <div className="bg-soft-pink/20 px-4 py-3 rounded-xl transform -rotate-1 border border-soft-pink/30">
                 <p className="font-handwritten text-foreground/70 text-base leading-snug">
-                  "every photo tells<br />a whole story" 📸
+                  immense gratitude for your selfless participation
                 </p>
               </div>
               {/* tape */}
@@ -253,13 +252,13 @@ export function BehindTheScenesSection() {
             </div>
 
             {/* CTA */}
-            <button
-              onClick={openRegisterModal}
+            <Link
+              href="/bts-peeps"
               className="inline-flex items-center gap-2 border-2 border-foreground px-6 py-3 rounded-full font-medium hover:bg-foreground hover:text-primary-foreground transition-all hover:scale-105 group"
             >
               Watch BTS
               <Play className="w-4 h-4 fill-current group-hover:scale-110 transition-transform" />
-            </button>
+            </Link>
 
             {/* Pagination dots */}
             <div className="flex items-center gap-2.5 pt-2">

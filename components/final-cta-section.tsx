@@ -3,7 +3,7 @@
 import { motion } from "framer-motion"
 import { useRegisterModal } from "@/components/register-modal-provider"
 import { ArrowRight, Users, Eye, Heart, Mail, Sparkles } from "lucide-react"
-import Link from "next/link"
+import { useRouter } from "next/navigation"
 
 
 const roles = [
@@ -16,14 +16,14 @@ const roles = [
   },
   {
     icon: Eye,
-    title: "Attend the Showcase",
-    description: "Be there. Witness raw, real expression.",
+    title: "Facilitate",
+    description: "Guide a group and hold the space.",
     color: "bg-lavender",
     iconBg: "bg-lavender/50",
   },
   {
     icon: Heart,
-    title: "Mentor / Support",
+    title: "Mentor and Counsel",
     description: "Help create a safe space for voices.",
     color: "bg-sage-green",
     iconBg: "bg-sage-green/50",
@@ -39,6 +39,7 @@ const roles = [
 
 export function FinalCTASection() {
   const { openRegisterModal } = useRegisterModal()
+  const router = useRouter()
   
   return (
     <section id="join" className="py-20 md:py-32 px-4 sm:px-6 lg:px-8 bg-cream/50">
@@ -74,8 +75,8 @@ export function FinalCTASection() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.5, delay: index * 0.1 }}
-                  onClick={index === 0 ? openRegisterModal : undefined}
-                  className={`bg-white rounded-2xl p-5 shadow-soft w-full text-left ${index === 0 ? "cursor-pointer group hover:shadow-md transition-shadow" : ""}`}
+                  onClick={index === 0 ? openRegisterModal : index === 3 ? () => router.push("/bts-peeps") : undefined}
+                  className={`bg-white rounded-2xl p-5 shadow-soft w-full text-left ${index === 0 || index === 3 ? "cursor-pointer group hover:shadow-md transition-shadow" : ""}`}
                 >
                   <div
                     className={`w-12 h-12 ${role.iconBg} rounded-full flex items-center justify-center mb-4`}
@@ -88,7 +89,7 @@ export function FinalCTASection() {
                     {role.description}
                   </p>
 
-                  {index === 0 && (
+                  {(index === 0 || index === 3) && (
                     <div className="flex items-center gap-1 text-foreground/60 group-hover:text-foreground transition-colors">
                       <ArrowRight className="w-4 h-4" />
                     </div>
