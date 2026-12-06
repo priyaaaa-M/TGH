@@ -134,7 +134,7 @@ export function TestimonialsSection({ onAdd }: { onAdd?: () => void }) {
   const cards = [...communityCards, ...seedTestimonials]
 
   return (
-    <section className="relative py-8 md:py-12 px-4 sm:px-6 lg:px-8 bg-white/30 overflow-hidden">
+    <section className="relative py-10 md:py-14 px-4 sm:px-6 lg:px-8 bg-white/30 overflow-hidden">
       {/* Decorative doodles */}
       <motion.div
         animate={{ y: [0, -6, 0], rotate: [0, 8, 0] }}
@@ -168,7 +168,7 @@ export function TestimonialsSection({ onAdd }: { onAdd?: () => void }) {
               community.
             </span>
           </h2>
-          <p className="text-muted-foreground max-w-md mx-auto text-base leading-relaxed">
+          <p className="text-muted-foreground max-w-md mx-auto text-lg leading-relaxed">
             Real feelings from real people who showed up as themselves.
           </p>
           {onAdd && (
@@ -190,19 +190,19 @@ export function TestimonialsSection({ onAdd }: { onAdd?: () => void }) {
           {cards.map((t, index) => (
             <div
               key={index}
-              className={`relative shrink-0 snap-start w-[260px] sm:w-[290px] ${t.color} rounded-2xl p-5 shadow-sticky-note flex flex-col justify-between`}
+              className={`relative shrink-0 snap-start w-[300px] sm:w-[340px] ${t.color} rounded-2xl p-6 shadow-sticky-note flex flex-col justify-between`}
             >
               <div
                 className="absolute -top-2 left-1/2 w-12 h-4 rounded-[2px] shadow-sm"
                 style={{ background: t.tapeColor, transform: `translateX(-50%) rotate(${t.tapeAngle}deg)` }}
               />
-              <p className="font-handwritten text-lg text-foreground/90 italic leading-snug mb-4 line-clamp-5">
+              <p className="font-handwritten text-xl md:text-2xl text-foreground/90 italic leading-snug mb-5 line-clamp-5">
                 &ldquo;{t.quote}&rdquo;
               </p>
               <div className="flex items-center gap-2">
                 <div className="w-7 h-7 rounded-full bg-white/60 flex items-center justify-center text-xs">{t.emoji}</div>
                 <div className="min-w-0">
-                  <p className="text-xs font-semibold text-foreground/70 truncate">{t.name}</p>
+                  <p className="text-sm font-semibold text-foreground/70 truncate">{t.name}</p>
                   <p className="text-[10px] text-muted-foreground uppercase tracking-wide truncate">{t.role}</p>
                 </div>
               </div>

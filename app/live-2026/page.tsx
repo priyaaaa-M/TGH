@@ -19,7 +19,7 @@ export default function Live2026Page() {
       <Navbar />
 
       {/* Header */}
-      <section className="pt-28 pb-8 md:pt-36 md:pb-10 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      <section className="pt-32 pb-8 md:pt-40 md:pb-10 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
         <div className="absolute top-20 right-10 w-64 h-64 bg-pastel-yellow/30 rounded-full blur-3xl -z-10" />
         <div className="absolute bottom-10 left-10 w-80 h-80 bg-lavender/30 rounded-full blur-3xl -z-10" />
 
@@ -39,7 +39,7 @@ export default function Live2026Page() {
                 6th to 20th December
               </span>
             </h1>
-            <p className="text-lg text-foreground/70 font-medium max-w-xl mx-auto pt-2">
+            <p className="text-xl md:text-2xl text-foreground/70 font-medium max-w-xl mx-auto pt-2">
               📍 Offline
               <br />
               🌱 Community-led
@@ -63,20 +63,15 @@ export default function Live2026Page() {
             >
               Join the Experience <Sparkles className="w-4 h-4 text-pastel-yellow" />
             </button>
-            <div className="mt-3">
-              <button
-                onClick={() => setIsShareOpen(true)}
-                className="inline-flex items-center gap-2 bg-pastel-yellow text-foreground border-2 border-foreground rounded-full px-5 py-2.5 text-sm font-bold shadow-[2px_2px_0_0_rgba(17,17,17,0.9)] hover:scale-105 transition-transform"
-              >
-                ✍️ Share your story
-              </button>
-            </div>
+
           </motion.div>
         </div>
       </section>
 
+      <LiveGroupsSection onShare={() => setIsShareOpen(true)} />
+
       {/* Register for the second TGFH with USF - two forms: leader + team member */}
-      <section className="px-4 sm:px-6 lg:px-8 pb-8 md:pb-10">
+      <section className="px-4 sm:px-6 lg:px-8 pb-12 md:pb-16">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -116,10 +111,8 @@ export default function Live2026Page() {
         </motion.div>
       </section>
 
-      <LiveGroupsSection />
-
       {/* Testimonials moved here from the home page */}
-      <TestimonialsSection onAdd={() => setIsShareOpen(true)} />
+      <TestimonialsSection />
 
       <Footer />
 

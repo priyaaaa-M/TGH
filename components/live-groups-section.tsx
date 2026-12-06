@@ -87,7 +87,7 @@ function GroupCard({ g }: { g: LiveGroupRow }) {
   )
 }
 
-export function LiveGroupsSection() {
+export function LiveGroupsSection({ onShare }: { onShare?: () => void }) {
   const [groups, setGroups] = useState<LiveGroupRow[]>([])
   const [loading, setLoading] = useState(isSupabaseConfigured)
   const [isOpen, setIsOpen] = useState(false)
@@ -164,27 +164,39 @@ export function LiveGroupsSection() {
   }
 
   return (
-    <section className="px-4 sm:px-6 lg:px-8 pt-4 pb-10">
+    <section className="px-4 sm:px-6 lg:px-8 pt-2 pb-12">
       <div className="max-w-6xl mx-auto">
         <div className="flex items-center justify-between gap-3 mb-8">
           <div className="min-w-0">
-            <h2 className="font-handwritten text-2xl md:text-3xl text-foreground/85 italic leading-tight">
+            <h2 className="font-handwritten text-3xl md:text-5xl text-foreground/85 italic leading-tight">
               our group life <span className="not-italic">🌸</span>
             </h2>
-            <p className="text-xs md:text-sm text-muted-foreground mt-0.5">
+            <p className="text-sm md:text-base text-muted-foreground mt-1">
               {groups.length > 0 ? `${groups.length} group${groups.length === 1 ? "" : "s"} so far, scroll down` : "add yours, it shows up here right away"}
             </p>
           </div>
+          <div className="flex flex-wrap items-center justify-end gap-3">
           <motion.button
             onClick={() => setIsOpen(true)}
             whileHover={{ scale: 1.08, rotate: -3 }}
             whileTap={{ scale: 0.94 }}
             animate={{ y: [0, -3, 0] }}
             transition={{ y: { duration: 2.4, repeat: Infinity, ease: "easeInOut" } }}
-            className="shrink-0 inline-flex items-center gap-1 bg-pastel-yellow text-foreground border-2 border-foreground rounded-full px-3 py-1.5 text-xs font-bold shadow-[2px_2px_0_0_rgba(17,17,17,0.9)]"
+            className="shrink-0 inline-flex items-center gap-1 bg-pastel-yellow text-foreground border-2 border-foreground rounded-full px-5 py-3 text-base font-bold shadow-[2px_2px_0_0_rgba(17,17,17,0.9)]"
           >
             <span>✨</span> Add yours <span>📸</span>
           </motion.button>
+          {onShare && (
+            <motion.button
+              onClick={onShare}
+              whileHover={{ scale: 1.06, rotate: 2 }}
+              whileTap={{ scale: 0.94 }}
+              className="shrink-0 inline-flex items-center gap-2 bg-lavender text-foreground border-2 border-foreground rounded-full px-5 py-3 text-base font-bold shadow-[3px_3px_0_0_rgba(17,17,17,0.9)]"
+            >
+              <span>✍️</span> Share Your Story
+            </motion.button>
+          )}
+          </div>
         </div>
 
         {loading ? (
