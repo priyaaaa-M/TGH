@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { motion, AnimatePresence } from "framer-motion"
 import { Menu, X } from "lucide-react"
 import { RegistrationButton } from "@/components/registration-button"
@@ -19,6 +20,8 @@ const navItems = [
 
 export function Navbar() {
   const { openRegisterModal } = useRegisterModal()
+  const pathname = usePathname()
+  const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(href + "/"))
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
   
@@ -56,10 +59,21 @@ export function Navbar() {
               <Link
                 key={item.name}
                 href={item.href}
-                className="text-sm font-medium text-foreground/80 hover:text-foreground transition-colors relative group"
+                aria-current={isActive(item.href) ? "page" : undefined}
+                className={`text-sm font-medium transition-colors relative group px-3 py-1.5 rounded-full ${
+                  isActive(item.href) ? "bg-foreground text-primary-foreground" : "text-foreground/80 hover:text-foreground"
+                }`}
               >
                 {item.name}
-                <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-lavender group-hover:w-full transition-all duration-300" />
+                {item.href === "/live-2026" && (
+                  <span className="relative inline-flex h-2.5 w-2.5 ml-1.5 align-middle">
+                    <span className="absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75 animate-ping" />
+                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-500" />
+                  </span>
+                )}
+                {!isActive(item.href) && (
+                  <span className="absolute -bottom-0.5 left-3 right-3 h-0.5 bg-lavender scale-x-0 group-hover:scale-x-100 origin-left transition-transform duration-300" />
+                )}
               </Link>
             ))}
           </div>
@@ -104,9 +118,18 @@ export function Navbar() {
                   <Link
                     href={item.href}
                     onClick={() => setIsMobileMenuOpen(false)}
-                    className="block text-xl font-serif font-medium py-1 hover:text-lavender transition-colors"
+                    aria-current={isActive(item.href) ? "page" : undefined}
+                    className={`block text-xl font-serif font-medium py-2 px-4 rounded-2xl transition-colors ${
+                      isActive(item.href) ? "bg-foreground text-primary-foreground" : "hover:text-lavender"
+                    }`}
                   >
                     {item.name}
+                    {item.href === "/live-2026" && (
+                  <span className="relative inline-flex h-2.5 w-2.5 ml-1.5 align-middle">
+                    <span className="absolute inline-flex h-full w-full rounded-full bg-green-500 opacity-75 animate-ping" />
+                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-500" />
+                  </span>
+                )}
                   </Link>
                 </motion.div>
               ))}
