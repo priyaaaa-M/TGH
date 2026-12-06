@@ -100,7 +100,7 @@ function rowToCard(row: TestimonialRow, index: number): WallCard {
   }
 }
 
-export function TestimonialsSection() {
+export function TestimonialsSection({ onAdd }: { onAdd?: () => void }) {
   const [communityCards, setCommunityCards] = useState<WallCard[]>([])
 
   useEffect(() => {
@@ -134,7 +134,7 @@ export function TestimonialsSection() {
   const cards = [...communityCards, ...seedTestimonials]
 
   return (
-    <section className="relative py-12 md:py-20 px-4 sm:px-6 lg:px-8 bg-white/30 overflow-hidden">
+    <section className="relative py-8 md:py-12 px-4 sm:px-6 lg:px-8 bg-white/30 overflow-hidden">
       {/* Decorative doodles */}
       <motion.div
         animate={{ y: [0, -6, 0], rotate: [0, 8, 0] }}
@@ -157,9 +157,9 @@ export function TestimonialsSection() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="text-center mb-14 md:mb-20"
+          className="text-center mb-6 md:mb-8"
         >
-          <span className="inline-block bg-lavender/50 px-4 py-1.5 rounded-full text-sm font-medium uppercase tracking-wide mb-5">
+          <span className="inline-block bg-lavender/50 px-4 py-1.5 rounded-full text-sm font-medium uppercase tracking-wide mb-3">
             Real Feelings
           </span>
           <h2 className="text-3xl md:text-5xl font-serif font-bold leading-tight mb-4">
@@ -168,71 +168,48 @@ export function TestimonialsSection() {
               community.
             </span>
           </h2>
-          <p className="text-muted-foreground max-w-md mx-auto text-lg leading-relaxed">
-            These are real feelings from real people who showed up as themselves.
+          <p className="text-muted-foreground max-w-md mx-auto text-base leading-relaxed">
+            Real feelings from real people who showed up as themselves.
           </p>
+          {onAdd && (
+            <motion.button
+              onClick={onAdd}
+              whileHover={{ scale: 1.06, rotate: -2 }}
+              whileTap={{ scale: 0.95 }}
+              animate={{ y: [0, -3, 0] }}
+              transition={{ y: { duration: 2.4, repeat: Infinity, ease: "easeInOut" } }}
+              className="mt-5 inline-flex items-center gap-2 bg-pastel-yellow text-foreground border-2 border-foreground rounded-full px-6 py-3 font-bold shadow-[3px_3px_0_0_rgba(17,17,17,0.9)]"
+            >
+              <span>✍️</span> Add your voice <span>💜</span>
+            </motion.button>
+          )}
         </motion.div>
 
-        {/* Testimonial cards — scrapbook grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+        {/* Testimonial cards: one compact horizontal row, scroll sideways */}
+        <div className="-mx-4 sm:-mx-6 lg:-mx-8 px-4 sm:px-6 lg:px-8 flex gap-4 overflow-x-auto snap-x snap-mandatory pb-4 pt-3 [scrollbar-width:thin]">
           {cards.map((t, index) => (
-            <motion.div
+            <div
               key={index}
-              initial={{ opacity: 0, y: 40 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.08 }}
-              whileHover={{ scale: 1.03, rotate: 0, y: -6 }}
-              className={`relative ${t.color} rounded-2xl p-6 md:p-7 shadow-sticky-note cursor-default`}
-              style={{ transform: `rotate(${t.rotation}deg)` }}
+              className={`relative shrink-0 snap-start w-[260px] sm:w-[290px] ${t.color} rounded-2xl p-5 shadow-sticky-note flex flex-col justify-between`}
             >
-              {/* Tape */}
               <div
-                className="absolute -top-2.5 left-1/2 w-14 h-5 rounded-[2px] shadow-sm"
-                style={{
-                  background: t.tapeColor,
-                  transform: `translateX(-50%) rotate(${t.tapeAngle}deg)`,
-                }}
+                className="absolute -top-2 left-1/2 w-12 h-4 rounded-[2px] shadow-sm"
+                style={{ background: t.tapeColor, transform: `translateX(-50%) rotate(${t.tapeAngle}deg)` }}
               />
-
-              {/* Big quote mark */}
-              <span className="text-5xl font-serif text-foreground/10 leading-none select-none block mb-2">
-                &ldquo;
-              </span>
-
-              {/* Quote text */}
-              <p className="font-handwritten text-xl md:text-2xl text-foreground/90 italic leading-snug mb-5">
-                {t.quote}
+              <p className="font-handwritten text-lg text-foreground/90 italic leading-snug mb-4 line-clamp-5">
+                &ldquo;{t.quote}&rdquo;
               </p>
-
-              {/* Attribution row */}
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <div className="w-7 h-7 rounded-full bg-white/60 flex items-center justify-center text-xs">
-                    {t.emoji}
-                  </div>
-                  <div>
-                    <p className="text-xs font-semibold text-foreground/70">{t.name}</p>
-                    <p className="text-[10px] text-muted-foreground uppercase tracking-wide">{t.role}</p>
-                  </div>
+              <div className="flex items-center gap-2">
+                <div className="w-7 h-7 rounded-full bg-white/60 flex items-center justify-center text-xs">{t.emoji}</div>
+                <div className="min-w-0">
+                  <p className="text-xs font-semibold text-foreground/70 truncate">{t.name}</p>
+                  <p className="text-[10px] text-muted-foreground uppercase tracking-wide truncate">{t.role}</p>
                 </div>
-                <Heart className="w-4 h-4 text-foreground/30 fill-foreground/20" />
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
-
-        {/* Bottom note */}
-        <motion.p
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5 }}
-          className="text-center mt-12 font-handwritten text-xl text-muted-foreground italic"
-        >
-          Every voice matters here. Including yours.
-          <Heart className="inline-block ml-2 w-4 h-4 text-soft-pink fill-soft-pink" />
-        </motion.p>
+        <p className="text-center text-xs text-muted-foreground mt-1">swipe sideways for more →</p>
       </div>
     </section>
   )

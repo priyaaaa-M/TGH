@@ -19,7 +19,7 @@ export default function Live2026Page() {
       <Navbar />
 
       {/* Header */}
-      <section className="pt-32 pb-12 md:pt-40 md:pb-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      <section className="pt-28 pb-8 md:pt-36 md:pb-10 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
         <div className="absolute top-20 right-10 w-64 h-64 bg-pastel-yellow/30 rounded-full blur-3xl -z-10" />
         <div className="absolute bottom-10 left-10 w-80 h-80 bg-lavender/30 rounded-full blur-3xl -z-10" />
 
@@ -63,12 +63,20 @@ export default function Live2026Page() {
             >
               Join the Experience <Sparkles className="w-4 h-4 text-pastel-yellow" />
             </button>
+            <div className="mt-3">
+              <button
+                onClick={() => setIsShareOpen(true)}
+                className="inline-flex items-center gap-2 bg-pastel-yellow text-foreground border-2 border-foreground rounded-full px-5 py-2.5 text-sm font-bold shadow-[2px_2px_0_0_rgba(17,17,17,0.9)] hover:scale-105 transition-transform"
+              >
+                ✍️ Share your story
+              </button>
+            </div>
           </motion.div>
         </div>
       </section>
 
       {/* Register for the second TGFH with USF - two forms: leader + team member */}
-      <section className="px-4 sm:px-6 lg:px-8 pb-16 md:pb-20">
+      <section className="px-4 sm:px-6 lg:px-8 pb-8 md:pb-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -111,52 +119,7 @@ export default function Live2026Page() {
       <LiveGroupsSection />
 
       {/* Testimonials moved here from the home page */}
-      <TestimonialsSection />
-
-      {/* Add your own — same submission flow as groups, into the testimonials collection */}
-      <section className="px-4 sm:px-6 lg:px-8 pb-4">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="max-w-3xl mx-auto text-center bg-white/60 border-2 border-dashed border-foreground/20 rounded-3xl p-8 md:p-10"
-        >
-          <p className="font-handwritten text-2xl text-foreground/80 italic mb-2">
-            your words belong here too.
-          </p>
-          <p className="text-foreground/70 font-medium mb-6 max-w-md mx-auto">
-            Were you part of The Girlfriend Hour, June 2026? Add your own testimonial to the wall.
-          </p>
-          <button
-            onClick={() => setIsShareOpen(true)}
-            className="inline-flex items-center gap-2 bg-foreground text-primary-foreground px-8 py-4 rounded-full font-bold hover:scale-105 transition-transform shadow-soft border-2 border-foreground"
-          >
-            Add your voice ✍️
-          </button>
-        </motion.div>
-      </section>
-
-      {/* Bottom CTA */}
-      <section className="py-16 md:py-24 px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="max-w-3xl mx-auto text-center bg-lavender/20 border border-lavender/30 rounded-3xl p-8 md:p-12 relative overflow-hidden"
-        >
-          <Heart className="absolute bottom-6 right-6 w-5 h-5 text-soft-pink opacity-60 fill-soft-pink" />
-          <h3 className="font-serif text-2xl md:text-3xl font-bold mb-3">Want to be part of LIVE 2026?</h3>
-          <p className="text-foreground/70 font-medium mb-8 max-w-lg mx-auto">
-            Come as you are. You&apos;ll be exactly where you need to be.
-          </p>
-          <button
-            onClick={openRegisterModal}
-            className="inline-flex items-center justify-center bg-foreground text-primary-foreground px-8 py-4 rounded-full font-bold hover:scale-105 transition-transform gap-2 shadow-lg border-2 border-foreground"
-          >
-            Join the Experience
-          </button>
-        </motion.div>
-      </section>
+      <TestimonialsSection onAdd={() => setIsShareOpen(true)} />
 
       <Footer />
 
