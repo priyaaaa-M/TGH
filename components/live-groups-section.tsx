@@ -63,7 +63,7 @@ function GroupCard({ g }: { g: LiveGroupRow }) {
         )}
         {g.members.length > 0 && (
           <div className="flex flex-wrap gap-2">
-            {g.members.slice(0, 6).map((m, i) => (
+            {g.members.map((m, i) => (
               <span key={i} className="inline-flex items-center gap-1.5 bg-[#F8F4EE] rounded-full pl-1 pr-3 py-1 text-xs font-semibold max-w-full">
                 <span className="relative w-6 h-6 rounded-full overflow-hidden bg-lavender/40 shrink-0">
                   {m.photo && <Image src={m.photo} alt={m.name} fill sizes="24px" className="object-cover" />}
@@ -71,7 +71,6 @@ function GroupCard({ g }: { g: LiveGroupRow }) {
                 <span className="truncate">{m.name}{m.role ? ` · ${m.role}` : ""}</span>
               </span>
             ))}
-            {g.members.length > 6 && <span className="text-xs font-semibold text-foreground/50 self-center">+{g.members.length - 6}</span>}
           </div>
         )}
         {g.gallery.length > 0 && (
