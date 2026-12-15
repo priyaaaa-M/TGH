@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Inter, Playfair_Display, Caveat } from 'next/font/google'
-import { Analytics } from '@vercel/analytics/next'
 import { RegisterModalProvider } from '@/components/register-modal-provider'
+import { AnalyticsGate } from '@/components/analytics-gate'
 import './globals.css'
 
 const inter = Inter({ 
@@ -36,7 +36,7 @@ export default function RootLayout({
         <RegisterModalProvider>
           {children}
         </RegisterModalProvider>
-        {process.env.NODE_ENV === 'production' && <Analytics />}
+        {process.env.NODE_ENV === 'production' && <AnalyticsGate />}
       </body>
     </html>
   )

@@ -21,16 +21,26 @@ interface LiveGroupRow {
 }
 
 export default function EditGroupPage() {
-  const params = useParams<{ groupId: string; token: string }>()
+  const params = useParams<{ groupId: string }>()
   const groupId = params?.groupId as string
-  const token = params?.token as string
+
+  // The token lives in the URL fragment, not the path: fragments are never sent to the
+  // server, never appear in request logs, analytics or referrer headers.
+  const [token, setToken] = useState<string | null>(null)
+
+  useEffect(() => {
+    const read = () => setToken(window.location.hash.replace(/^#/, ""))
+    read()
+    window.addEventListener("hashchange", read)
+    return () => window.removeEventListener("hashchange", read)
+  }, [])
 
   const supabase = useMemo(() => {
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL
     const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY
-    if (!url || !key) return null
+    if (!url || !key || !token) return null
     return createClient(url, key, {
-      global: { headers: { "x-edit-token": token || "" } },
+      global: { headers: { "x-edit-token": token } },
       auth: { persistSession: false },
     })
   }, [token])
