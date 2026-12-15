@@ -94,17 +94,21 @@ export default async function TeamMemberPage({
 
       <article className="pt-32 pb-20 md:pt-40 md:pb-24 px-5 sm:px-8">
         <div className="max-w-2xl mx-auto">
-          <Link
-            href="/live-2026"
-            className="inline-flex items-center gap-1.5 text-sm font-bold text-foreground/60 hover:text-foreground mb-8"
-          >
-            ← LIVE 2026
-          </Link>
+          <div className="mb-8">
+            <Link
+              href="/live-2026"
+              className="inline-flex items-center gap-1.5 text-sm font-bold text-foreground/60 hover:text-foreground"
+            >
+              ← LIVE 2026
+            </Link>
+          </div>
 
           {group.activity && (
-            <span className="inline-block bg-white/90 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide border border-foreground/10 mb-6">
-              {group.activity}
-            </span>
+            <div className="mb-6">
+              <span className="inline-block bg-white/90 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide border border-foreground/10">
+                {group.activity}
+              </span>
+            </div>
           )}
 
           <div className="flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-7 mb-8">
