@@ -155,9 +155,13 @@ export function LiveGroupsSection({ onShare }: { onShare?: () => void }) {
     setSaving(true)
     setSaveError(null)
     const row = rowFromForm(data)
+    // The email gate already checked this address; keep it with the group so the same
+    // person can find and edit their own entry later without the private link.
+    const submitterEmail = email.trim().toLowerCase()
     try {
       if (isSupabaseConfigured && supabase) {
-        const { data: saved, error } = await supabase.from("live_groups").insert(row).select().single()
+        const payload = submitterEmail.includes("@") ? { ...row, submitter_email: submitterEmail } : row
+        const { data: saved, error } = await supabase.from("live_groups").insert(payload).select().single()
         if (error) throw error
         setGroups((prev) => [saved as LiveGroupRow, ...prev])
       } else {
