@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react"
 import Image from "next/image"
+import Link from "next/link"
 import { AnimatePresence, motion } from "framer-motion"
 import { X, Users, ChevronDown, ChevronUp, Plus, Loader2 } from "lucide-react"
 import { GroupUploadForm, type GroupFormData } from "@/components/group-upload-form"
@@ -25,6 +26,8 @@ function rowFromForm(d: GroupFormData): Omit<LiveGroupRow, "id" | "hidden" | "cr
 function GroupCard({ g }: { g: LiveGroupRow }) {
   const [open, setOpen] = useState(false)
   const long = g.script.length > 220
+  // The photo a group actually uploaded: their cover, or the first photo in their gallery.
+  const cover = g.hero_image || (g.gallery && g.gallery[0]) || ""
   return (
     <motion.article
       layout
@@ -33,8 +36,8 @@ function GroupCard({ g }: { g: LiveGroupRow }) {
       className="bg-white rounded-3xl border border-foreground/10 shadow-sm overflow-hidden flex flex-col min-w-0"
     >
       <div className="relative aspect-[16/10] bg-lavender/30">
-        {g.hero_image ? (
-          <Image src={g.hero_image} alt={g.group_name} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover" />
+        {cover ? (
+          <Image src={cover} alt={g.group_name} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover" />
         ) : (
           <div className="absolute inset-0 flex items-center justify-center text-5xl">🌸</div>
         )}
@@ -64,12 +67,20 @@ function GroupCard({ g }: { g: LiveGroupRow }) {
         {g.members.length > 0 && (
           <div className="flex flex-wrap gap-2">
             {g.members.map((m, i) => (
-              <span key={i} className="inline-flex items-center gap-1.5 bg-[#F8F4EE] rounded-full pl-1 pr-3 py-1 text-xs font-semibold max-w-full">
-                <span className="relative w-6 h-6 rounded-full overflow-hidden bg-lavender/40 shrink-0">
-                  {m.photo && <Image src={m.photo} alt={m.name} fill sizes="24px" className="object-cover" />}
+              <Link
+                key={i}
+                href={`/team/${g.id}/${i}`}
+                className="inline-flex items-center gap-1.5 bg-[#F8F4EE] rounded-full pl-1 pr-3 py-1 text-xs font-semibold max-w-full hover:bg-lavender/40 transition-colors"
+              >
+                <span className="relative w-6 h-6 rounded-full overflow-hidden bg-lavender/40 shrink-0 flex items-center justify-center">
+                  {m.photo ? (
+                    <Image src={m.photo} alt={m.name} fill sizes="24px" className="object-cover" />
+                  ) : (
+                    <span className="text-[11px] leading-none">🌸</span>
+                  )}
                 </span>
                 <span className="truncate">{m.name}{m.role ? ` · ${m.role}` : ""}</span>
-              </span>
+              </Link>
             ))}
           </div>
         )}

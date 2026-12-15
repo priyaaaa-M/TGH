@@ -27,7 +27,7 @@ export interface LiveGroupRow {
   activity: string
   script: string
   hero_image: string
-  members: { name: string; role: string; photo: string }[]
+  members: { name: string; role: string; photo: string; bio?: string }[]
   gallery: string[]
   hidden: boolean
   created_at: string
