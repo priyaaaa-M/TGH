@@ -34,7 +34,15 @@ interface GroupUploadFormProps {
 }
 
 // ─── Cloudinary upload helper ─────────────────────────────────────────────────
+const MAX_UPLOAD_BYTES = 6 * 1024 * 1024
+
 async function uploadToCloudinary(file: File): Promise<string> {
+  if (!file.type.startsWith("image/")) {
+    throw new Error("That file is not an image.")
+  }
+  if (file.size > MAX_UPLOAD_BYTES) {
+    throw new Error("That image is larger than 6MB. Please pick a smaller one.")
+  }
   const formData = new FormData()
   formData.append("file", file)
   formData.append("upload_preset", process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET || "voiceNote")
