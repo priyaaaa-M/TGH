@@ -316,7 +316,7 @@ export function LiveGroupsSection({ onShare }: { onShare?: () => void }) {
   return (
     <section className="px-4 sm:px-6 lg:px-8 pt-2 pb-12">
       <div className="max-w-6xl mx-auto">
-        <div className="flex items-center justify-between gap-3 mb-8">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 sm:gap-3 mb-8">
           <div className="min-w-0">
             <h2 className="font-handwritten text-3xl md:text-5xl text-foreground/85 italic leading-tight">
               our group life <span className="not-italic">🌸</span>
@@ -325,7 +325,7 @@ export function LiveGroupsSection({ onShare }: { onShare?: () => void }) {
               {groups.length > 0 ? `${groups.length} group${groups.length === 1 ? "" : "s"} so far, scroll down` : "add yours, it shows up here right away"}
             </p>
           </div>
-          <div className="flex flex-wrap items-center justify-end gap-3">
+          <div className="flex flex-wrap items-center justify-start sm:justify-end gap-3">
           <motion.button
             onClick={() => setIsOpen(true)}
             whileHover={{ scale: 1.08, rotate: -3 }}

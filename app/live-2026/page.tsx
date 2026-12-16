@@ -18,35 +18,35 @@ export default function Live2026Page() {
     <main className="min-h-screen bg-[#F8F4EE] selection:bg-lavender selection:text-foreground">
       <Navbar />
 
-      {/* Header */}
-      <section className="pt-32 pb-8 md:pt-40 md:pb-10 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-        <div className="absolute top-20 right-10 w-64 h-64 bg-pastel-yellow/30 rounded-full blur-3xl -z-10" />
-        <div className="absolute bottom-10 left-10 w-80 h-80 bg-lavender/30 rounded-full blur-3xl -z-10" />
+      {/* Header - spacing and type scale with the viewport, nothing fixed */}
+      <section className="px-[clamp(1rem,4vw,2.5rem)] pt-[clamp(7.5rem,13vw,11rem)] pb-[clamp(1.5rem,3vw,2.75rem)] relative overflow-hidden">
+        <div className="absolute top-[clamp(2rem,5vw,5rem)] right-[clamp(0.5rem,2.5vw,2.5rem)] w-[clamp(9rem,22vw,16rem)] h-[clamp(9rem,22vw,16rem)] bg-pastel-yellow/30 rounded-full blur-3xl -z-10" />
+        <div className="absolute bottom-[clamp(0.5rem,2.5vw,2.5rem)] left-[clamp(0.5rem,2.5vw,2.5rem)] w-[clamp(11rem,26vw,20rem)] h-[clamp(11rem,26vw,20rem)] bg-lavender/30 rounded-full blur-3xl -z-10" />
 
-        <div className="max-w-4xl mx-auto text-center space-y-4">
+        <div className="max-w-4xl mx-auto text-center space-y-[clamp(0.75rem,1.5vw,1.25rem)]">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="space-y-4"
+            className="space-y-[clamp(0.6rem,1.3vw,1rem)]"
           >
-            <span className="inline-block bg-peach/40 border border-peach/50 px-4 py-1.5 rounded-full text-xs font-semibold uppercase tracking-wider text-foreground/80 -rotate-1">
+            <span className="inline-block bg-peach/40 border border-peach/50 px-[clamp(0.85rem,1.6vw,1.15rem)] py-[clamp(0.3rem,0.6vw,0.45rem)] rounded-full text-[clamp(0.7rem,1vw,0.75rem)] font-semibold uppercase tracking-wider text-foreground/80 -rotate-1">
               USF X The Girlfriend Hour
             </span>
-            <h1 className="text-4xl md:text-6xl font-serif font-bold text-foreground">
+            <h1 className="font-serif font-bold text-foreground text-[clamp(2.25rem,5.4vw,3.75rem)] leading-[1.06]">
               LIVE 2026
-              <span className="font-handwritten text-peach font-normal block mt-2 text-5xl md:text-7xl rotate-1">
+              <span className="font-handwritten text-peach font-normal block mt-[clamp(0.35rem,0.9vw,0.6rem)] text-[clamp(3rem,7vw,4.5rem)] leading-[1.1] rotate-1">
                 6th to 20th December
               </span>
             </h1>
-            <p className="text-xl md:text-2xl text-foreground/70 font-medium max-w-xl mx-auto pt-2">
+            <p className="text-foreground/70 font-medium max-w-xl mx-auto pt-[clamp(0.35rem,0.9vw,0.6rem)] text-[clamp(1.25rem,2.1vw,1.5rem)] leading-[1.45]">
               📍 Offline
               <br />
               🌱 Community-led
               <br />
               🎭 Youth Expression Experience
             </p>
-            <p className="font-handwritten text-xl text-foreground/70 italic">
+            <p className="font-handwritten text-foreground/70 italic text-[clamp(1.15rem,1.8vw,1.3rem)]">
               no edits. no apologies. just you.
             </p>
           </motion.div>
@@ -55,11 +55,11 @@ export default function Live2026Page() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="pt-6"
+            className="pt-[clamp(1rem,2.4vw,1.75rem)]"
           >
             <button
               onClick={openRegisterModal}
-              className="inline-flex items-center gap-2 bg-foreground text-primary-foreground px-8 py-4 rounded-full font-bold hover:scale-105 transition-transform shadow-soft border-2 border-foreground"
+              className="inline-flex items-center gap-[clamp(0.4rem,0.8vw,0.6rem)] bg-foreground text-primary-foreground px-[clamp(1.5rem,2.8vw,2.25rem)] py-[clamp(0.8rem,1.4vw,1.05rem)] rounded-full font-bold text-[clamp(0.95rem,1.2vw,1.05rem)] hover:scale-105 transition-transform shadow-soft border-2 border-foreground"
             >
               Join the Experience <Sparkles className="w-4 h-4 text-pastel-yellow" />
             </button>
