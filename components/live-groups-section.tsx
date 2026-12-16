@@ -115,8 +115,7 @@ export function LiveGroupsSection({ onShare }: { onShare?: () => void }) {
   // that group instead of being handed a blank create form. If it is not linked yet, they
   // can claim the group they already added, once.
   const [editingGroup, setEditingGroup] = useState<LiveGroupRow | null>(null)
-  const [choices, setChoices] = useState<{ id: string; group_name: string }[] | null>(null)
-  const [claiming, setClaiming] = useState<string | null>(null)
+  const [noMatch, setNoMatch] = useState(false)
   const [editSaving, setEditSaving] = useState(false)
   const [editError, setEditError] = useState<string | null>(null)
   const [editSaved, setEditSaved] = useState(false)
@@ -144,7 +143,7 @@ export function LiveGroupsSection({ onShare }: { onShare?: () => void }) {
       setSuccess(false)
       setSaveError(null)
       setEditingGroup(null)
-      setChoices(null)
+      setNoMatch(false)
       setEditError(null)
       setEditSaved(false)
     }, 400)
@@ -158,7 +157,6 @@ export function LiveGroupsSection({ onShare }: { onShare?: () => void }) {
       return
     }
     setEditingGroup(data as LiveGroupRow)
-    setChoices(null)
   }
 
   // After the email passes the gate: does it already own a group?
@@ -170,39 +168,12 @@ export function LiveGroupsSection({ onShare }: { onShare?: () => void }) {
       .eq("submitter_email", clean)
       .limit(2)
     const rows = (data as { id: string; group_name: string }[]) || []
-    if (rows.length === 1) {
+    if (rows.length >= 1) {
       await openEditing(rows[0].id)
       return
     }
-    if (rows.length > 1) {
-      setChoices(rows)
-      return
-    }
-    const { data: all } = await supabase
-      .from("live_groups")
-      .select("id, group_name")
-      .order("created_at", { ascending: true })
-    const list = (all as { id: string; group_name: string }[]) || []
-    if (list.length > 0) setChoices(list)
-  }
-
-  const claimGroup = async (id: string) => {
-    if (!supabase) return
-    setClaiming(id)
-    setGateError(null)
-    try {
-      const { data, error } = await supabase.rpc("tgh_claim_group", { gid: id, email: email.trim().toLowerCase() })
-      if (error) throw error
-      if (data === true) {
-        await openEditing(id)
-        return
-      }
-      setGateError("That group is already linked to another email. If it is yours, ask the TGH team for your private link.")
-    } catch {
-      setGateError("Could not link that group. Please try again.")
-    } finally {
-      setClaiming(null)
-    }
+    // No group is linked to this address. Say so plainly and let them create a new one.
+    setNoMatch(true)
   }
 
   const handleEditSave = async (data: GroupFormData) => {
@@ -410,44 +381,26 @@ export function LiveGroupsSection({ onShare }: { onShare?: () => void }) {
                     success={editSaved}
                   />
                 </div>
-              ) : choices ? (
-                <div className="max-w-md mx-auto">
-                  <p className="text-sm font-bold text-center mb-1">You already added a group</p>
-                  <p className="text-xs text-foreground/55 text-center mb-4">
-                    Pick it and we will link this email to it, so you can edit it any time.
-                  </p>
-                  {gateError && <p className="text-sm font-semibold text-red-500 text-center mb-3">{gateError}</p>}
-                  <ul className="space-y-2">
-                    {choices.map((g) => (
-                      <li key={g.id} className="flex items-center justify-between gap-3 bg-white rounded-2xl px-4 py-3">
-                        <span className="font-semibold text-sm truncate">{g.group_name}</span>
-                        <button
-                          onClick={() => claimGroup(g.id)}
-                          disabled={claiming === g.id}
-                          className="shrink-0 text-xs font-bold bg-[#F8F4EE] border border-foreground/15 rounded-full px-4 py-2 disabled:opacity-60"
-                        >
-                          {claiming === g.id ? "Linking..." : "This is my group"}
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                  <button
-                    onClick={() => setChoices(null)}
-                    className="w-full mt-4 text-xs font-bold text-foreground/50 hover:text-foreground py-2"
-                  >
-                    None of these - add a new group
-                  </button>
-                </div>
               ) : (
-                <GroupUploadForm
-                  maxGallery={20}
-                  onSave={handleSave}
-                  isSaving={saving}
-                  saveLabel="SHARE ON LIVE 2026"
-                  successMessage="Added! It's on the dashboard now 💫"
-                  error={saveError}
-                  success={success}
-                />
+                <div>
+                  {noMatch && (
+                    <div className="max-w-md mx-auto mb-4 bg-white rounded-2xl px-4 py-3">
+                      <p className="text-sm font-bold">No group is linked to {email.trim().toLowerCase()} yet.</p>
+                      <p className="text-xs text-foreground/60 mt-1">
+                        If you already added a group, ask the TGH team for your private link. Otherwise add your group below.
+                      </p>
+                    </div>
+                  )}
+                  <GroupUploadForm
+                    maxGallery={20}
+                    onSave={handleSave}
+                    isSaving={saving}
+                    saveLabel="SHARE ON LIVE 2026"
+                    successMessage="Added! It's on the dashboard now 💫"
+                    error={saveError}
+                    success={success}
+                  />
+                </div>
               )}
             </motion.div>
           </div>
