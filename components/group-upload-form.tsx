@@ -183,6 +183,13 @@ export function GroupUploadForm({
       window.scrollTo({ top: 0, behavior: "smooth" })
       return
     }
+    // A profile photo is required. Groups that already have one keep it; anyone without one
+    // is asked for it here rather than being kept out of the page.
+    if (!form.heroImage.trim()) {
+      setFormError("Add a profile photo for your group before saving.")
+      window.scrollTo({ top: 0, behavior: "smooth" })
+      return
+    }
     await onSave(form)
   }
 
@@ -262,7 +269,7 @@ export function GroupUploadForm({
       <div className="bg-white rounded-2xl border border-foreground/5 shadow-sm overflow-hidden">
         <div className="flex items-center gap-2 px-4 py-3 border-b border-foreground/5 bg-[#F8F4EE]">
           <Camera className="w-4 h-4 text-foreground/50" />
-          <span className="text-xs font-bold uppercase tracking-widest text-foreground/60">Group Cover Photo</span>
+          <span className="text-xs font-bold uppercase tracking-widest text-foreground/60">Group Profile Photo <span className="text-soft-pink">*</span></span>
         </div>
         <div className="p-4">
           <div

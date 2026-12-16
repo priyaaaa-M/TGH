@@ -75,7 +75,7 @@ export function Footer() {
   }
 
   return (
-    <footer className="bg-cream pt-16 pb-10 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+    <footer className="bg-cream pt-[clamp(2rem,4vw,3rem)] pb-[clamp(1.25rem,2.5vw,2rem)] px-[clamp(1rem,4vw,2.5rem)] relative overflow-hidden">
       {/* Soft decorative blobs */}
       <div className="absolute top-0 right-0 w-72 h-72 bg-lavender/15 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-64 h-64 bg-soft-pink/10 rounded-full blur-3xl pointer-events-none" />
@@ -86,7 +86,7 @@ export function Footer() {
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Top Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 lg:gap-12 mb-14">
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-[clamp(1rem,2.4vw,2rem)] mb-[clamp(1.5rem,3vw,2.25rem)]">
 
           {/* Brand */}
           <motion.div
@@ -96,14 +96,14 @@ export function Footer() {
             className="col-span-2 md:col-span-1"
           >
             <Link href="/" className="inline-block mb-4">
-              <span className="font-handwritten text-3xl text-foreground block">
+              <span className="font-handwritten text-2xl text-foreground block">
                 Girlfriend
               </span>
               <span className="text-xs tracking-widest text-muted-foreground uppercase">
                 Hour
               </span>
             </Link>
-            <div className="text-2xl mb-4">🌼</div>
+            <div className="text-2xl mb-2.5">🌼</div>
             <p className="text-sm text-muted-foreground leading-relaxed max-w-[180px]">
               A safe creative space for Gen Z voices, expression, and community.
             </p>
@@ -116,8 +116,8 @@ export function Footer() {
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
           >
-            <h4 className="font-semibold mb-4 text-sm uppercase tracking-wider">Navigate</h4>
-            <ul className="space-y-2.5">
+            <h4 className="font-semibold mb-2.5 text-sm uppercase tracking-wider">Navigate</h4>
+            <ul className="space-y-1.5">
               {navLinks.map((link) => (
                 <li key={link.name}>
                   <Link
@@ -138,8 +138,8 @@ export function Footer() {
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
           >
-            <h4 className="font-semibold mb-4 text-sm uppercase tracking-wider">Connect</h4>
-            <ul className="space-y-2.5">
+            <h4 className="font-semibold mb-2.5 text-sm uppercase tracking-wider">Connect</h4>
+            <ul className="space-y-1.5">
               <li>
                 <Link
                   href="https://www.instagram.com/kshrujanlife?igsh=MTUwanp0ZzB1Z3J1Mw=="
@@ -171,8 +171,8 @@ export function Footer() {
             viewport={{ once: true }}
             transition={{ delay: 0.25 }}
           >
-            <h4 className="font-semibold mb-4 text-sm uppercase tracking-wider">Trust</h4>
-            <ul className="space-y-2.5">
+            <h4 className="font-semibold mb-2.5 text-sm uppercase tracking-wider">Trust</h4>
+            <ul className="space-y-1.5">
               <li>
                 <Link
                   href="/faq"
@@ -207,7 +207,7 @@ export function Footer() {
             transition={{ delay: 0.3 }}
             className="col-span-2 md:col-span-1 lg:col-span-1"
           >
-            <h4 className="font-semibold mb-2 text-sm uppercase tracking-wider">Stay Connected</h4>
+            <h4 className="font-semibold mb-1.5 text-sm uppercase tracking-wider">Stay Connected</h4>
             <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
               A letter. A reminder. A little love.
             </p>
@@ -293,12 +293,12 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-8 border-t border-border">
+        <div className="pt-[clamp(1rem,2vw,1.5rem)] border-t border-border">
           <div className="relative mb-4">
             <div className="absolute -top-1 left-0 right-0 h-1.5 bg-gradient-to-r from-lavender/40 via-soft-pink/30 to-pastel-yellow/40 rounded-full" />
           </div>
 
-          <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-[clamp(0.5rem,1.2vw,1rem)]">
             <div className="flex items-center gap-2">
               <span className="font-handwritten text-lg text-foreground/80">Made with care and intention.</span>
               <Heart className="w-4 h-4 text-soft-pink fill-soft-pink" />
@@ -308,7 +308,7 @@ export function Footer() {
             </p>
           </div>
 
-          <p className="text-center font-handwritten text-base text-muted-foreground/70 mt-3 italic">
+          <p className="text-center font-handwritten text-base text-muted-foreground/70 mt-2 italic">
             You are allowed to be exactly who you are.
           </p>
         </div>

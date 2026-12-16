@@ -55,7 +55,7 @@ function GroupCard({ g }: { g: LiveGroupRow }) {
         hasStory
           ? "cursor-pointer border-foreground/10 hover:border-foreground/30 hover:shadow-[0_10px_30px_-12px_rgba(17,17,17,0.35)]"
           : "border-foreground/10"
-      }`}
+      } ${open ? "border-foreground/40 shadow-[0_10px_30px_-12px_rgba(17,17,17,0.35)]" : ""}`}
     >
       <div className="relative aspect-[16/10] bg-lavender/30 shrink-0">
         {cover ? (
@@ -356,8 +356,8 @@ export function LiveGroupsSection({ onShare }: { onShare?: () => void }) {
             No groups here yet. Yours can be the first.
           </p>
         ) : (
-          <div className="max-h-[85vh] overflow-y-auto overscroll-contain scroll-smooth px-1 py-3 -mx-1 [scrollbar-width:thin] [mask-image:linear-gradient(to_bottom,transparent,black_16px,black_calc(100%-24px),transparent)]">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
+          <div className="px-1 py-1 -mx-1">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-[clamp(1.25rem,2.2vw,2rem)] items-start">
               <AnimatePresence initial={false}>
                 {groups.map((g) => <GroupCard key={g.id} g={g} />)}
               </AnimatePresence>
