@@ -29,6 +29,8 @@ function GroupCard({ g }: { g: LiveGroupRow }) {
   const long = g.script.length > 220
   // The photo a group actually uploaded: their cover, or the first photo in their gallery.
   const cover = g.hero_image || (g.gallery && g.gallery[0]) || ""
+  // Photos left over once the cover has used one - no point showing the same picture twice.
+  const strip = (g.gallery || []).filter((src) => src !== cover)
   // The whole card opens the group's story - the same thing Read more opens. A card with no
   // story text has nothing to open, so it stays inert instead of looking clickable.
   const hasStory = g.script.trim().length > 0
@@ -49,13 +51,13 @@ function GroupCard({ g }: { g: LiveGroupRow }) {
       animate={{ opacity: 1, y: 0 }}
       onPointerDown={(e) => { down.current = { x: e.clientX, y: e.clientY } }}
       onClick={onCardClick}
-      className={`bg-white rounded-3xl border shadow-sm overflow-hidden flex flex-col min-w-0 transition-[border-color,box-shadow] duration-200 ${
+      className={`bg-white rounded-3xl border shadow-sm overflow-hidden flex flex-col min-w-0 h-full min-h-[548px] transition-[border-color,box-shadow] duration-200 ${
         hasStory
           ? "cursor-pointer border-foreground/10 hover:border-foreground/30 hover:shadow-[0_10px_30px_-12px_rgba(17,17,17,0.35)]"
           : "border-foreground/10"
       }`}
     >
-      <div className="relative aspect-[16/10] bg-lavender/30">
+      <div className="relative aspect-[16/10] bg-lavender/30 shrink-0">
         {cover ? (
           <Image src={cover} alt={g.group_name} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover" />
         ) : (
@@ -69,12 +71,12 @@ function GroupCard({ g }: { g: LiveGroupRow }) {
       </div>
       <div className="p-5 flex flex-col gap-3 min-w-0">
         <div className="min-w-0">
-          <h3 className="font-serif text-xl font-bold leading-tight break-words">{g.group_name}</h3>
+          <h3 className="font-serif text-xl font-bold leading-tight break-words line-clamp-2">{g.group_name}</h3>
           {g.tagline && <p className="font-handwritten text-lg text-foreground/70 italic break-words line-clamp-2">{g.tagline}</p>}
         </div>
-        {g.script && (
+        {g.script ? (
           <div>
-            <p className={`text-sm text-foreground/75 leading-relaxed whitespace-pre-line break-words ${open ? "max-h-72 overflow-y-auto pr-1" : "line-clamp-4"}`}>
+            <p className={`text-sm text-foreground/75 leading-relaxed whitespace-pre-line break-words [scrollbar-width:thin] ${open ? "max-h-72 overflow-y-auto pr-1" : "line-clamp-4"}`}>
               {g.script}
             </p>
             {long && (
@@ -83,9 +85,11 @@ function GroupCard({ g }: { g: LiveGroupRow }) {
               </button>
             )}
           </div>
+        ) : (
+          <p className="font-handwritten text-lg text-foreground/70 italic">they have not shared their story yet.</p>
         )}
         {g.members.length > 0 && (
-          <div className="flex flex-wrap gap-2">
+          <div className="shrink-0 max-h-[85px] overflow-y-auto [scrollbar-width:thin] border-t border-foreground/10 pt-3 flex flex-wrap gap-2 content-start">
             {g.members.map((m, i) => (
               <Link
                 key={i}
@@ -105,9 +109,9 @@ function GroupCard({ g }: { g: LiveGroupRow }) {
             ))}
           </div>
         )}
-        {g.gallery.length > 0 && (
-          <div className="flex gap-2 overflow-x-auto pb-1 snap-x -mx-1 px-1">
-            {g.gallery.map((src, i) => (
+        {strip.length > 0 && (
+          <div className="shrink-0 flex gap-2 overflow-x-auto pb-1 snap-x -mx-1 px-1 [scrollbar-width:thin]">
+            {strip.map((src, i) => (
               <div key={i} className="relative w-20 h-20 shrink-0 snap-start rounded-lg overflow-hidden bg-lavender/20">
                 <Image src={src} alt="" fill sizes="80px" className="object-cover" />
               </div>
