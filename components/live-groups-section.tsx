@@ -29,6 +29,15 @@ function GroupCard({ g }: { g: LiveGroupRow }) {
   const long = g.script.length > 220
   // The photo a group actually uploaded: their cover, or the first photo in their gallery.
   const cover = g.hero_image || (g.gallery && g.gallery[0]) || ""
+  // A group with no photo (or a photo that fails to load) gets a designed fallback: its
+  // initials in the display face on a soft brand gradient, filling the same space.
+  const [coverFailed, setCoverFailed] = useState(false)
+  const initials = (() => {
+    const words = g.group_name.split(/\s+/).filter((w) => w && !/^(the|a|an)$/i.test(w))
+    const letters = words.slice(0, 2).map((w) => w[0]).join("")
+    return (letters || g.group_name.slice(0, 1)).toUpperCase()
+  })()
+  const showFallback = !cover || coverFailed
   // Photos left over once the cover has used one - no point showing the same picture twice.
   const strip = (g.gallery || []).filter((src) => src !== cover)
   // The whole card opens the group's story - the same thing Read more opens. A card with no
@@ -58,10 +67,12 @@ function GroupCard({ g }: { g: LiveGroupRow }) {
       } ${open ? "border-foreground/40 shadow-[0_10px_30px_-12px_rgba(17,17,17,0.35)]" : ""}`}
     >
       <div className="relative aspect-[16/10] bg-lavender/30 shrink-0">
-        {cover ? (
-          <Image src={cover} alt={g.group_name} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover" />
+        {!showFallback ? (
+          <Image src={cover} alt={g.group_name} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover" onError={() => setCoverFailed(true)} />
         ) : (
-          <div className="absolute inset-0 flex items-center justify-center text-5xl">🌸</div>
+          <div className="absolute inset-0 flex items-center justify-center bg-gradient-to-br from-lavender/50 via-peach/30 to-pastel-yellow/50">
+            <span className="font-serif font-bold text-foreground/40 tracking-[0.06em] text-[clamp(2.75rem,6vw,4rem)] select-none">{initials}</span>
+          </div>
         )}
         {g.activity && (
           <span className="absolute top-3 left-3 max-w-[70%] truncate bg-white/90 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">
