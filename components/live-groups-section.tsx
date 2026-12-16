@@ -6,6 +6,7 @@ import Link from "next/link"
 import { AnimatePresence, motion } from "framer-motion"
 import { X, Users, ChevronDown, ChevronUp, Plus, Loader2 } from "lucide-react"
 import { GroupUploadForm, type GroupFormData } from "@/components/group-upload-form"
+import { createClient } from "@supabase/supabase-js"
 import { supabase, isSupabaseConfigured, type LiveGroupRow } from "@/lib/supabase"
 
 // Leader email check (same as /create-group). Set NEXT_PUBLIC_LIVE_REQUIRE_LEADER_EMAIL=false to open it up.
@@ -102,6 +103,7 @@ export function LiveGroupsSection({ onShare }: { onShare?: () => void }) {
   const [groups, setGroups] = useState<LiveGroupRow[]>([])
   const [loading, setLoading] = useState(isSupabaseConfigured)
   const [isOpen, setIsOpen] = useState(false)
+  const [reloadKey, setReloadKey] = useState(0)
   const [verified, setVerified] = useState(!REQUIRE_LEADER_EMAIL)
   const [email, setEmail] = useState("")
   const [checking, setChecking] = useState(false)
@@ -109,6 +111,15 @@ export function LiveGroupsSection({ onShare }: { onShare?: () => void }) {
   const [saving, setSaving] = useState(false)
   const [saveError, setSaveError] = useState<string | null>(null)
   const [success, setSuccess] = useState(false)
+  // Once the email gate passes: is this address already linked to a group? Then they edit
+  // that group instead of being handed a blank create form. If it is not linked yet, they
+  // can claim the group they already added, once.
+  const [editingGroup, setEditingGroup] = useState<LiveGroupRow | null>(null)
+  const [choices, setChoices] = useState<{ id: string; group_name: string }[] | null>(null)
+  const [claiming, setClaiming] = useState<string | null>(null)
+  const [editSaving, setEditSaving] = useState(false)
+  const [editError, setEditError] = useState<string | null>(null)
+  const [editSaved, setEditSaved] = useState(false)
 
   useEffect(() => {
     if (!supabase) return
@@ -125,12 +136,126 @@ export function LiveGroupsSection({ onShare }: { onShare?: () => void }) {
         }
       })
     return () => { cancelled = true }
-  }, [])
+  }, [reloadKey])
 
   const close = () => {
     setIsOpen(false)
-    setTimeout(() => { setSuccess(false); setSaveError(null) }, 400)
+    setTimeout(() => {
+      setSuccess(false)
+      setSaveError(null)
+      setEditingGroup(null)
+      setChoices(null)
+      setEditError(null)
+      setEditSaved(false)
+    }, 400)
   }
+
+  const openEditing = async (id: string) => {
+    if (!supabase) return
+    const { data, error } = await supabase.from("live_groups").select("*").eq("id", id).maybeSingle()
+    if (error || !data) {
+      setGateError("Could not open that group. Please try again.")
+      return
+    }
+    setEditingGroup(data as LiveGroupRow)
+    setChoices(null)
+  }
+
+  // After the email passes the gate: does it already own a group?
+  const routeEmail = async (clean: string) => {
+    if (!supabase) return
+    const { data } = await supabase
+      .from("live_groups")
+      .select("id, group_name")
+      .eq("submitter_email", clean)
+      .limit(2)
+    const rows = (data as { id: string; group_name: string }[]) || []
+    if (rows.length === 1) {
+      await openEditing(rows[0].id)
+      return
+    }
+    if (rows.length > 1) {
+      setChoices(rows)
+      return
+    }
+    const { data: all } = await supabase
+      .from("live_groups")
+      .select("id, group_name")
+      .order("created_at", { ascending: true })
+    const list = (all as { id: string; group_name: string }[]) || []
+    if (list.length > 0) setChoices(list)
+  }
+
+  const claimGroup = async (id: string) => {
+    if (!supabase) return
+    setClaiming(id)
+    setGateError(null)
+    try {
+      const { data, error } = await supabase.rpc("tgh_claim_group", { gid: id, email: email.trim().toLowerCase() })
+      if (error) throw error
+      if (data === true) {
+        await openEditing(id)
+        return
+      }
+      setGateError("That group is already linked to another email. If it is yours, ask the TGH team for your private link.")
+    } catch {
+      setGateError("Could not link that group. Please try again.")
+    } finally {
+      setClaiming(null)
+    }
+  }
+
+  const handleEditSave = async (data: GroupFormData) => {
+    if (!supabase || !editingGroup) return
+    setEditSaving(true)
+    setEditError(null)
+    setEditSaved(false)
+    try {
+      const client = createClient(
+        process.env.NEXT_PUBLIC_SUPABASE_URL as string,
+        process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY as string,
+        { global: { headers: { "x-claim-email": email.trim().toLowerCase() } }, auth: { persistSession: false } },
+      )
+      const payload = {
+        group_name: data.groupName.trim().slice(0, 80),
+        tagline: data.tagline.trim().slice(0, 160),
+        activity: data.activity.trim().slice(0, 80),
+        script: (data.script || data.description || "").trim().slice(0, 4000),
+        hero_image: data.heroImage,
+        members: data.members
+          .filter((m) => m.name.trim())
+          .slice(0, 20)
+          .map((m) => ({ name: m.name.trim().slice(0, 60), role: m.role.trim().slice(0, 60), photo: m.photo })),
+        gallery: data.gallery.slice(0, 20),
+      }
+      const { data: rows, error } = await client.from("live_groups").update(payload).eq("id", editingGroup.id).select()
+      if (error) throw error
+      if (!rows || rows.length === 0) {
+        setEditError("This group is linked to a different email.")
+        return
+      }
+      setEditingGroup(rows[0] as LiveGroupRow)
+      setEditSaved(true)
+      setReloadKey((k) => k + 1)
+    } catch (e: any) {
+      setEditError(e?.message ? String(e.message) : "Could not save. Please try again.")
+    } finally {
+      setEditSaving(false)
+    }
+  }
+
+  const editInitialData: Partial<GroupFormData> | undefined = editingGroup
+    ? {
+        groupName: editingGroup.group_name || "",
+        tagline: editingGroup.tagline || "",
+        activity: editingGroup.activity || "",
+        script: editingGroup.script || "",
+        description: editingGroup.script || "",
+        heroImage: editingGroup.hero_image || "",
+        members: (editingGroup.members || []).map((m) => ({ name: m.name || "", role: m.role || "", photo: m.photo || "" })),
+        gallery: editingGroup.gallery || [],
+      }
+    : undefined
 
   const checkEmail = async () => {
     setChecking(true)
@@ -142,8 +267,10 @@ export function LiveGroupsSection({ onShare }: { onShare?: () => void }) {
         body: JSON.stringify({ email }),
       })
       const data = await res.json()
-      if (data.allowed) setVerified(true)
-      else setGateError("This email is not on the leaders list.")
+      if (data.allowed) {
+        setVerified(true)
+        await routeEmail(email.trim().toLowerCase())
+      } else setGateError("This email is not on the leaders list.")
     } catch {
       setGateError("Something went wrong. Please try again.")
     } finally {
@@ -260,6 +387,51 @@ export function LiveGroupsSection({ onShare }: { onShare?: () => void }) {
                   {gateError && <p className="text-sm font-semibold text-red-500">{gateError}</p>}
                   <button onClick={checkEmail} disabled={checking || !email.trim()} className="w-full bg-foreground text-primary-foreground py-3 rounded-full font-bold disabled:opacity-60">
                     {checking ? "Checking..." : "Continue"}
+                  </button>
+                </div>
+              ) : editingGroup ? (
+                <div>
+                  <p className="text-center text-xs font-bold uppercase tracking-widest text-foreground/45 mb-3">
+                    Editing {editingGroup.group_name}
+                  </p>
+                  {editError && <p className="text-sm font-semibold text-red-500 text-center mb-3">{editError}</p>}
+                  <GroupUploadForm
+                    initialData={editInitialData}
+                    maxGallery={20}
+                    onSave={handleEditSave}
+                    isSaving={editSaving}
+                    saveLabel="SAVE CHANGES"
+                    successMessage="Saved. Your page is updated."
+                    error={null}
+                    success={editSaved}
+                  />
+                </div>
+              ) : choices ? (
+                <div className="max-w-md mx-auto">
+                  <p className="text-sm font-bold text-center mb-1">You already added a group</p>
+                  <p className="text-xs text-foreground/55 text-center mb-4">
+                    Pick it and we will link this email to it, so you can edit it any time.
+                  </p>
+                  {gateError && <p className="text-sm font-semibold text-red-500 text-center mb-3">{gateError}</p>}
+                  <ul className="space-y-2">
+                    {choices.map((g) => (
+                      <li key={g.id} className="flex items-center justify-between gap-3 bg-white rounded-2xl px-4 py-3">
+                        <span className="font-semibold text-sm truncate">{g.group_name}</span>
+                        <button
+                          onClick={() => claimGroup(g.id)}
+                          disabled={claiming === g.id}
+                          className="shrink-0 text-xs font-bold bg-[#F8F4EE] border border-foreground/15 rounded-full px-4 py-2 disabled:opacity-60"
+                        >
+                          {claiming === g.id ? "Linking..." : "This is my group"}
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                  <button
+                    onClick={() => setChoices(null)}
+                    className="w-full mt-4 text-xs font-bold text-foreground/50 hover:text-foreground py-2"
+                  >
+                    None of these - add a new group
                   </button>
                 </div>
               ) : (
