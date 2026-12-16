@@ -258,6 +258,19 @@ export function LiveGroupsSection({ onShare }: { onShare?: () => void }) {
     const submitterEmail = email.trim().toLowerCase()
     try {
       if (isSupabaseConfigured && supabase) {
+        // Stop a second copy: if this group name is already on LIVE 2026, the person is
+        // almost certainly returning with a slightly different email, not adding a new group.
+        const wanted = row.group_name.trim().toLowerCase()
+        const { data: existing } = await supabase.from("live_groups").select("group_name")
+        const clash = (existing || []).find(
+          (g: { group_name?: string }) => (g.group_name || "").trim().toLowerCase() === wanted,
+        )
+        if (wanted && clash) {
+          setSaveError(
+            `"${row.group_name.trim()}" is already on LIVE 2026. If that is your group, ask the TGH team for your private link instead of adding a second one.`,
+          )
+          return
+        }
         const payload = submitterEmail.includes("@") ? { ...row, submitter_email: submitterEmail } : row
         const { data: saved, error } = await supabase.from("live_groups").insert(payload).select().single()
         if (error) throw error
