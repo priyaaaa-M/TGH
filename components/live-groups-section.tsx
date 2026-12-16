@@ -371,8 +371,12 @@ export function LiveGroupsSection({ onShare }: { onShare?: () => void }) {
               <button onClick={close} aria-label="Close" className="absolute top-4 right-4 p-2 rounded-full border border-foreground/10 hover:bg-lavender/35 z-20">
                 <X className="w-5 h-5" />
               </button>
-              <h3 className="font-serif text-2xl sm:text-3xl font-black text-center mb-1">Add your group</h3>
-              <p className="font-handwritten text-xl text-foreground/70 italic text-center mb-5">show us what you made.</p>
+              <h3 className="font-serif text-2xl sm:text-3xl font-black text-center mb-1">
+                {editingGroup ? "Edit your group" : "Add your group"}
+              </h3>
+              <p className="font-handwritten text-xl text-foreground/70 italic text-center mb-5">
+                {editingGroup ? "change anything you like." : "show us what you made."}
+              </p>
 
               {!verified ? (
                 <div className="max-w-sm mx-auto space-y-3 py-4">
