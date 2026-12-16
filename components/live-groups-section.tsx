@@ -49,13 +49,13 @@ function GroupCard({ g }: { g: LiveGroupRow }) {
       animate={{ opacity: 1, y: 0 }}
       onPointerDown={(e) => { down.current = { x: e.clientX, y: e.clientY } }}
       onClick={onCardClick}
-      className={`bg-white rounded-3xl border shadow-sm overflow-hidden flex flex-col min-w-0 h-[660px] transition-[border-color,box-shadow] duration-200 ${
+      className={`bg-white rounded-3xl border shadow-sm overflow-hidden flex flex-col min-w-0 transition-[border-color,box-shadow] duration-200 ${
         hasStory
           ? "cursor-pointer border-foreground/10 hover:border-foreground/30 hover:shadow-[0_10px_30px_-12px_rgba(17,17,17,0.35)]"
           : "border-foreground/10"
       }`}
     >
-      <div className="relative aspect-[16/10] bg-lavender/30 shrink-0">
+      <div className="relative aspect-[16/10] bg-lavender/30">
         {cover ? (
           <Image src={cover} alt={g.group_name} fill sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw" className="object-cover" />
         ) : (
@@ -67,55 +67,53 @@ function GroupCard({ g }: { g: LiveGroupRow }) {
           </span>
         )}
       </div>
-      <div className="p-5 flex flex-col gap-3 min-w-0 flex-1 min-h-0">
-        <div className="min-w-0 shrink-0">
+      <div className="p-5 flex flex-col gap-3 min-w-0">
+        <div className="min-w-0">
           <h3 className="font-serif text-xl font-bold leading-tight break-words">{g.group_name}</h3>
           {g.tagline && <p className="font-handwritten text-lg text-foreground/70 italic break-words line-clamp-2">{g.tagline}</p>}
         </div>
         {g.script && (
-          <div className="shrink-0 flex flex-col gap-1">
-            <p className={`text-sm text-foreground/75 leading-relaxed whitespace-pre-line break-words [scrollbar-width:thin] ${open ? "max-h-[160px] overflow-y-auto pr-1" : "line-clamp-4"}`}>
+          <div>
+            <p className={`text-sm text-foreground/75 leading-relaxed whitespace-pre-line break-words ${open ? "max-h-72 overflow-y-auto pr-1" : "line-clamp-4"}`}>
               {g.script}
             </p>
             {long && (
-              <button onClick={(e) => { e.stopPropagation(); toggle() }} className="shrink-0 self-start inline-flex items-center gap-1 text-xs font-bold text-foreground/60 hover:text-foreground">
+              <button onClick={(e) => { e.stopPropagation(); toggle() }} className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-foreground/60 hover:text-foreground">
                 {open ? <>Show less <ChevronUp className="w-3 h-3" /></> : <>Read more <ChevronDown className="w-3 h-3" /></>}
               </button>
             )}
           </div>
         )}
-        <div className="mt-auto flex flex-col gap-3 min-h-0">
-          {g.members.length > 0 && (
-            <div className="shrink-0 max-h-[112px] overflow-y-auto [scrollbar-width:thin] [mask-image:linear-gradient(to_bottom,black_calc(100%-24px),transparent)] flex flex-wrap gap-2 content-start">
-              {g.members.map((m, i) => (
-                <Link
-                  key={i}
-                  href={`/team/${g.id}/${i}`}
-                  onClick={keep}
-                  className="inline-flex items-center gap-1.5 bg-[#F8F4EE] rounded-full pl-1 pr-3 py-1 text-xs font-semibold max-w-full hover:bg-lavender/40 transition-colors"
-                >
-                  <span className="relative w-6 h-6 rounded-full overflow-hidden bg-lavender/40 shrink-0 flex items-center justify-center">
-                    {m.photo ? (
-                      <Image src={m.photo} alt={m.name} fill sizes="24px" className="object-cover" />
-                    ) : (
-                      <span className="text-[11px] leading-none">🌸</span>
-                    )}
-                  </span>
-                  <span className="truncate">{m.name}{m.role ? ` · ${m.role}` : ""}</span>
-                </Link>
-              ))}
-            </div>
-          )}
-          {g.gallery.length > 0 && (
-            <div className="shrink-0 flex gap-2 overflow-x-auto pb-1 snap-x -mx-1 px-1 [scrollbar-width:thin]">
-              {g.gallery.map((src, i) => (
-                <div key={i} className="relative w-20 h-20 shrink-0 snap-start rounded-lg overflow-hidden bg-lavender/20">
-                  <Image src={src} alt="" fill sizes="80px" className="object-cover" />
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+        {g.members.length > 0 && (
+          <div className="flex flex-wrap gap-2">
+            {g.members.map((m, i) => (
+              <Link
+                key={i}
+                href={`/team/${g.id}/${i}`}
+                onClick={keep}
+                className="inline-flex items-center gap-1.5 bg-[#F8F4EE] rounded-full pl-1 pr-3 py-1 text-xs font-semibold max-w-full hover:bg-lavender/40 transition-colors"
+              >
+                <span className="relative w-6 h-6 rounded-full overflow-hidden bg-lavender/40 shrink-0 flex items-center justify-center">
+                  {m.photo ? (
+                    <Image src={m.photo} alt={m.name} fill sizes="24px" className="object-cover" />
+                  ) : (
+                    <span className="text-[11px] leading-none">🌸</span>
+                  )}
+                </span>
+                <span className="truncate">{m.name}{m.role ? ` · ${m.role}` : ""}</span>
+              </Link>
+            ))}
+          </div>
+        )}
+        {g.gallery.length > 0 && (
+          <div className="flex gap-2 overflow-x-auto pb-1 snap-x -mx-1 px-1">
+            {g.gallery.map((src, i) => (
+              <div key={i} className="relative w-20 h-20 shrink-0 snap-start rounded-lg overflow-hidden bg-lavender/20">
+                <Image src={src} alt="" fill sizes="80px" className="object-cover" />
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     </motion.article>
   )
@@ -355,7 +353,7 @@ export function LiveGroupsSection({ onShare }: { onShare?: () => void }) {
           </p>
         ) : (
           <div className="max-h-[85vh] overflow-y-auto overscroll-contain scroll-smooth px-1 py-3 -mx-1 [scrollbar-width:thin] [mask-image:linear-gradient(to_bottom,transparent,black_16px,black_calc(100%-24px),transparent)]">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 items-stretch">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 items-start">
               <AnimatePresence initial={false}>
                 {groups.map((g) => <GroupCard key={g.id} g={g} />)}
               </AnimatePresence>
