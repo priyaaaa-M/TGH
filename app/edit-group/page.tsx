@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from "react"
 import { useRouter } from "next/navigation"
 import Link from "next/link"
 import { createClient } from "@supabase/supabase-js"
-import { Loader2 } from "lucide-react"
 import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 
@@ -28,23 +27,12 @@ export default function FindMyGroupPage() {
   const [email, setEmail] = useState("")
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  const [showGroups, setShowGroups] = useState(false)
-  const [groups, setGroups] = useState<Row[]>([])
-  const [claiming, setClaiming] = useState<string | null>(null)
+  const [noMatch, setNoMatch] = useState(false)
 
   useEffect(() => {
     const saved = typeof window !== "undefined" ? window.sessionStorage.getItem(EMAIL_KEY) : null
     if (saved) setEmail(saved)
   }, [])
-
-  useEffect(() => {
-    if (!supabase || !showGroups) return
-    supabase
-      .from("live_groups")
-      .select("id, group_name")
-      .order("created_at", { ascending: true })
-      .then(({ data }) => setGroups((data as Row[]) || []))
-  }, [supabase, showGroups])
 
   const normalise = (value: string) => value.trim().toLowerCase()
 
@@ -73,37 +61,15 @@ export default function FindMyGroupPage() {
       }
       if (rows.length > 1) {
         window.sessionStorage.setItem(EMAIL_KEY, clean)
-        setGroups(rows)
-        setShowGroups(true)
+        router.push(`/edit-group/${rows[0].id}`)
         return
       }
-      setShowGroups(true)
+      // No group carries this address. Say so plainly: there is no picker and no claim path.
+      setNoMatch(true)
     } catch {
       setError("Something went wrong. Please try again.")
     } finally {
       setBusy(false)
-    }
-  }
-
-  const claim = async (groupId: string) => {
-    if (!supabase) return
-    const clean = normalise(email)
-    setClaiming(groupId)
-    setError(null)
-    try {
-      const { data, error: err } = await supabase.rpc("tgh_claim_group", { gid: groupId, email: clean })
-      if (err) throw err
-      if (data === true) {
-        window.sessionStorage.setItem(EMAIL_KEY, clean)
-        router.push(`/edit-group/${groupId}`)
-        return
-      }
-      // Already claimed by someone else (or a bad email): say so plainly.
-      setError("That group has already been linked to another email. If it is yours, ask the TGH team for your private link.")
-    } catch {
-      setError("Could not link that group. Please try again.")
-    } finally {
-      setClaiming(null)
     }
   }
 
@@ -145,30 +111,12 @@ export default function FindMyGroupPage() {
 
             {error && <p className="text-sm font-semibold text-red-500 mt-4">{error}</p>}
 
-            {showGroups && (
+            {noMatch && (
               <div className="mt-8 border-t border-foreground/10 pt-6">
-                <p className="text-sm font-bold mb-1">Which one is yours?</p>
-                <p className="text-xs text-foreground/55 mb-4">
-                  We could not find a group for that email yet. Pick the group you added and we will link it to this email.
+                <p className="text-sm font-bold mb-1">No group is linked to that email yet.</p>
+                <p className="text-xs text-foreground/55">
+                  If you added a group with a different address, use the private link the TGH team sent you, or ask them for it.
                 </p>
-                {groups.length === 0 ? (
-                  <div className="flex justify-center py-6"><Loader2 className="w-5 h-5 animate-spin text-foreground/30" /></div>
-                ) : (
-                  <ul className="space-y-2">
-                    {groups.map((g) => (
-                      <li key={g.id} className="flex items-center justify-between gap-3 bg-[#F8F4EE] rounded-2xl px-4 py-3">
-                        <span className="font-semibold text-sm truncate">{g.group_name}</span>
-                        <button
-                          onClick={() => claim(g.id)}
-                          disabled={claiming === g.id}
-                          className="shrink-0 text-xs font-bold bg-white border border-foreground/15 rounded-full px-4 py-2 disabled:opacity-60"
-                        >
-                          {claiming === g.id ? "Linking..." : "This is my group"}
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                )}
               </div>
             )}
 
