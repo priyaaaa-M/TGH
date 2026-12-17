@@ -325,7 +325,7 @@ export function LiveGroupsSection({ onShare }: { onShare?: () => void }) {
   }
 
   return (
-    <section className="px-4 sm:px-6 lg:px-8 pt-2 pb-12">
+    <section id="groups" className="px-4 sm:px-6 lg:px-8 pt-2 pb-12 scroll-mt-24">
       <div className="max-w-6xl mx-auto">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 sm:gap-3 mb-8">
           <div className="min-w-0">

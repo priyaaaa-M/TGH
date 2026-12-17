@@ -96,10 +96,10 @@ export default async function TeamMemberPage({
         <div className="max-w-2xl mx-auto">
           <div className="mb-8">
             <Link
-              href="/live-2026"
+              href="/live-2026#groups"
               className="inline-flex items-center gap-1.5 text-sm font-bold text-foreground/60 hover:text-foreground"
             >
-              ← LIVE 2026
+              ← All groups
             </Link>
           </div>
 
@@ -108,6 +108,13 @@ export default async function TeamMemberPage({
               <span className="inline-block bg-white/90 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide border border-foreground/10">
                 {group.activity}
               </span>
+            </div>
+          )}
+
+          {group.hero_image && (
+            <div className="relative aspect-[16/9] w-full rounded-3xl overflow-hidden bg-lavender/25 mb-6 border border-foreground/10">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={group.hero_image} alt={group.group_name} className="absolute inset-0 w-full h-full object-cover" />
             </div>
           )}
 
@@ -165,6 +172,37 @@ export default async function TeamMemberPage({
             </p>
           )}
 
+          {group.members.filter((m) => m.name).length > 1 && (
+            <div className="mt-10">
+              <p className="text-xs font-bold uppercase tracking-widest text-foreground/50 mb-3">
+                The rest of {group.group_name}
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {group.members.map((m, i) =>
+                  m.name && i !== Number(memberIndex) ? (
+                    <Link
+                      key={i}
+                      href={`/team/${group.id}/${i}`}
+                      className="inline-flex items-center gap-2 bg-white border border-foreground/10 rounded-full pl-1 pr-3 py-1 text-xs font-semibold hover:bg-lavender/30 transition-colors"
+                    >
+                      <span className="relative w-6 h-6 rounded-full overflow-hidden bg-lavender/30 shrink-0">
+                        {m.photo ? (
+                          // eslint-disable-next-line @next/next/no-img-element
+                          <img src={m.photo} alt={m.name} className="absolute inset-0 w-full h-full object-cover" />
+                        ) : (
+                          <span className="absolute inset-0 flex items-center justify-center text-[11px]">
+                            {m.name.trim().slice(0, 1).toUpperCase()}
+                          </span>
+                        )}
+                      </span>
+                      <span className="truncate">{m.name}</span>
+                    </Link>
+                  ) : null,
+                )}
+              </div>
+            </div>
+          )}
+
           {group.gallery?.length > 0 && (
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-10">
               {group.gallery.map((src, i) => (
@@ -178,10 +216,10 @@ export default async function TeamMemberPage({
 
           <div className="mt-12 pt-8 border-t border-foreground/10 flex flex-wrap items-center justify-between gap-4">
             <Link
-              href="/live-2026"
+              href="/live-2026#groups"
               className="inline-flex items-center gap-2 bg-foreground text-primary-foreground px-6 py-3 rounded-full font-bold text-sm"
             >
-              See everyone on LIVE 2026 →
+              ← Back to all groups
             </Link>
             <span className="text-xs text-foreground/40">The Girlfriend Hour · 6–20 December 2026</span>
           </div>

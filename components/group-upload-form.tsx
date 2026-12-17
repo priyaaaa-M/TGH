@@ -33,6 +33,16 @@ interface GroupUploadFormProps {
   maxGallery?: number
 }
 
+// ─── Requirements ─────────────────────────────────────────────────────────────
+// A group page cannot work without a name, a profile photo, a one-line tagline,
+// at least one named person, and a story of real length.
+const MIN_STORY_WORDS = 250
+
+function countWords(text: string): number {
+  const t = (text || "").trim()
+  return t ? t.split(/\s+/).length : 0
+}
+
 // ─── Cloudinary upload helper ─────────────────────────────────────────────────
 const MAX_UPLOAD_BYTES = 6 * 1024 * 1024
 
@@ -88,6 +98,12 @@ export function GroupUploadForm({
   const [formError, setFormError] = useState<string | null>(null)
   const [isDraggingHero, setIsDraggingHero] = useState(false)
   const [isDraggingGallery, setIsDraggingGallery] = useState(false)
+
+  // What the story looked like when this form opened. A group whose story is already
+  // short can still save other changes; only a new or edited story has to reach the minimum.
+  const loadedStoryRef = useRef<string>((initialData?.script || initialData?.description || "").trim())
+  const storyWords = countWords(form.script)
+  const storyChanged = form.script.trim() !== loadedStoryRef.current
 
   const heroInputRef = useRef<HTMLInputElement>(null)
   const galleryInputRef = useRef<HTMLInputElement>(null)
@@ -178,17 +194,18 @@ export function GroupUploadForm({
   // ─── Save ────────────────────────────────────────────────────────────────
   const handleSave = async () => {
     setFormError(null)
-    if (!form.groupName.trim()) {
-      setFormError("Group Name is required.")
+    const fail = (message: string) => {
+      setFormError(message)
       window.scrollTo({ top: 0, behavior: "smooth" })
-      return
     }
+    if (!form.groupName.trim()) return fail("Group Name is required.")
+    if (!form.tagline.trim()) return fail("Add a one-line tagline - it is the line under your group name.")
+    if (!form.members.some((m) => m.name.trim())) return fail("Add at least one person to your group.")
     // A profile photo is required. Groups that already have one keep it; anyone without one
     // is asked for it here rather than being kept out of the page.
-    if (!form.heroImage.trim()) {
-      setFormError("Add a profile photo for your group before saving.")
-      window.scrollTo({ top: 0, behavior: "smooth" })
-      return
+    if (!form.heroImage.trim()) return fail("Add a profile photo for your group before saving.")
+    if (storyChanged && storyWords < MIN_STORY_WORDS) {
+      return fail(`Your story needs at least ${MIN_STORY_WORDS} words - it has ${storyWords} so far.`)
     }
     await onSave(form)
   }
@@ -232,7 +249,7 @@ export function GroupUploadForm({
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-bold text-foreground/60 uppercase tracking-wider mb-1.5">Tagline</label>
+              <label className="block text-xs font-bold text-foreground/60 uppercase tracking-wider mb-1.5">Tagline <span className="text-soft-pink">*</span></label>
               <input
                 type="text"
                 value={form.tagline}
@@ -253,7 +270,14 @@ export function GroupUploadForm({
             </div>
           </div>
           <div>
-            <label className="block text-xs font-bold text-foreground/60 uppercase tracking-wider mb-1.5">Script / Story</label>
+            <div className="flex items-baseline justify-between mb-1.5">
+              <label className="block text-xs font-bold text-foreground/60 uppercase tracking-wider">
+                Script / Story <span className="text-soft-pink">*</span>
+              </label>
+              <span className={`text-xs font-bold ${storyWords >= MIN_STORY_WORDS ? "text-foreground/45" : "text-soft-pink"}`}>
+                {storyWords} / {MIN_STORY_WORDS} words
+              </span>
+            </div>
             <textarea
               value={form.script}
               onChange={e => setForm(f => ({ ...f, script: e.target.value }))}
