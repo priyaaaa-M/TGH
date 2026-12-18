@@ -143,7 +143,7 @@ export default async function TeamMemberPage({
               )}
               <p className="text-sm text-foreground/50 mt-2">
                 Part of{" "}
-                <Link href="/live-2026" className="font-semibold text-foreground/70 hover:text-foreground">
+                <Link href={`/group/${group.id}`} className="font-semibold text-foreground/70 hover:text-foreground">
                   {group.group_name}
                 </Link>
               </p>

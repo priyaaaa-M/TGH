@@ -4,8 +4,9 @@ import { useEffect, useRef, useState, type MouseEvent } from "react"
 import Image from "next/image"
 import Link from "next/link"
 import { AnimatePresence, motion } from "framer-motion"
-import { X, Users, ChevronDown, ChevronUp, Plus, Loader2 } from "lucide-react"
+import { X, Users, Plus, Loader2 } from "lucide-react"
 import { GroupUploadForm, type GroupFormData } from "@/components/group-upload-form"
+import { useRouter } from "next/navigation"
 import { createClient } from "@supabase/supabase-js"
 import { supabase, isSupabaseConfigured, type LiveGroupRow } from "@/lib/supabase"
 
@@ -25,8 +26,7 @@ function rowFromForm(d: GroupFormData): Omit<LiveGroupRow, "id" | "hidden" | "cr
 }
 
 function GroupCard({ g }: { g: LiveGroupRow }) {
-  const [open, setOpen] = useState(false)
-  const long = g.script.length > 220
+  const router = useRouter()
   // The photo a group actually uploaded: their cover, or the first photo in their gallery.
   const cover = g.hero_image || (g.gallery && g.gallery[0]) || ""
   // A group with no photo (or a photo that fails to load) gets a designed fallback: its
@@ -40,18 +40,16 @@ function GroupCard({ g }: { g: LiveGroupRow }) {
   const showFallback = !cover || coverFailed
   // Photos left over once the cover has used one - no point showing the same picture twice.
   const strip = (g.gallery || []).filter((src) => src !== cover)
-  // The whole card opens the group's story - the same thing Read more opens. A card with no
-  // story text has nothing to open, so it stays inert instead of looking clickable.
-  const hasStory = g.script.trim().length > 0
-  const toggle = () => setOpen((o) => !o)
-  // A name or a button inside the card keeps its own click. And a click that was really a drag
+  // The whole card opens the group's own page: cover, the full story and every member.
+  // Nothing expands inside the card any more.
+  const openGroup = () => router.push(`/group/${g.id}`)
+  // A name inside the card keeps its own click. And a click that was really a drag
   // (scrolling the photo strip, selecting text) must not count as opening the card.
   const keep = (e: MouseEvent) => e.stopPropagation()
   const down = useRef({ x: 0, y: 0 })
   const onCardClick = (e: MouseEvent) => {
-    if (!hasStory) return
     if (Math.abs(e.clientX - down.current.x) > 8 || Math.abs(e.clientY - down.current.y) > 8) return
-    toggle()
+    openGroup()
   }
   return (
     <motion.article
@@ -60,11 +58,13 @@ function GroupCard({ g }: { g: LiveGroupRow }) {
       animate={{ opacity: 1, y: 0 }}
       onPointerDown={(e) => { down.current = { x: e.clientX, y: e.clientY } }}
       onClick={onCardClick}
-      className={`bg-white rounded-3xl border shadow-sm overflow-hidden flex flex-col min-w-0 h-full min-h-[548px] transition-[border-color,box-shadow] duration-200 ${
-        hasStory
-          ? "cursor-pointer border-foreground/10 hover:border-foreground/30 hover:shadow-[0_10px_30px_-12px_rgba(17,17,17,0.35)]"
-          : "border-foreground/10"
-      } ${open ? "border-foreground/40 shadow-[0_10px_30px_-12px_rgba(17,17,17,0.35)]" : ""}`}
+      role="link"
+      tabIndex={0}
+      aria-label={`Open ${g.group_name}`}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openGroup() }
+      }}
+      className="bg-white rounded-3xl border shadow-sm overflow-hidden flex flex-col min-w-0 h-full min-h-[548px] transition-[border-color,box-shadow] duration-200 cursor-pointer border-foreground/10 hover:border-foreground/30 hover:shadow-[0_10px_30px_-12px_rgba(17,17,17,0.35)] focus:outline-none focus-visible:ring-2 focus-visible:ring-lavender"
     >
       <div className="relative aspect-[16/10] bg-lavender/30 shrink-0">
         {!showFallback ? (
@@ -86,16 +86,9 @@ function GroupCard({ g }: { g: LiveGroupRow }) {
           {g.tagline && <p className="font-handwritten text-lg text-foreground/70 italic break-words line-clamp-2">{g.tagline}</p>}
         </div>
         {g.script ? (
-          <div>
-            <p className={`text-sm text-foreground/75 leading-relaxed whitespace-pre-line break-words [scrollbar-width:thin] ${open ? "max-h-72 overflow-y-auto pr-1" : "line-clamp-4"}`}>
-              {g.script}
-            </p>
-            {long && (
-              <button onClick={(e) => { e.stopPropagation(); toggle() }} className="mt-1 inline-flex items-center gap-1 text-xs font-bold text-foreground/60 hover:text-foreground">
-                {open ? <>Show less <ChevronUp className="w-3 h-3" /></> : <>Read more <ChevronDown className="w-3 h-3" /></>}
-              </button>
-            )}
-          </div>
+          <p className="text-sm text-foreground/75 leading-relaxed whitespace-pre-line break-words line-clamp-4">
+            {g.script}
+          </p>
         ) : (
           <p className="font-handwritten text-lg text-foreground/70 italic">they have not shared their story yet.</p>
         )}
